@@ -1,0 +1,16 @@
+flowchart TD
+    A([Entra na fila]) --> B[Obrigado, nome! Você está na fila...]
+    B --> L{Loop AtualizacoesFila<br/>3 voltas}
+    L -->|volta| G[Get metrics<br/>posição do contato]
+    G --> C{Classifica posicao}
+    C -->|≤ 1| P1[Você é o próximo da fila!]
+    C -->|≤ 2| P2[Sua posição na fila agora é 2]
+    C -->|≤ 3| P3[Sua posição na fila agora é 3]
+    C -->|No Match| P4[Você continua na fila e não perdeu seu lugar]
+    G -->|erro| W
+    P1 --> W[Wait 2 minutos]
+    P2 --> W
+    P3 --> W
+    P4 --> W
+    W --> L
+    L -->|terminou| R([End flow / Resume<br/>continua na fila])

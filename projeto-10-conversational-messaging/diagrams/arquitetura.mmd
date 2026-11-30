@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Canal
+        P([Paciente<br/>chat web])
+    end
+    subgraph Connect[Amazon Connect]
+        E[Ares_Fluxo_Recepcao_Digital-_v2<br/>entrada]
+        FQ[AR_CF_Queue_Chat<br/>espera]
+        G[AR_FL_Guia_Atendente<br/>tela da agente]
+        D[AR_CF_Disconnect_Pesquisa_CSAT_NPS<br/>encerramento]
+        Q[[Filas<br/>Agendamento · Resultados<br/>Financeiro · Prioritário]]
+        H[(Horários<br/>Ares_Horario_Comercial<br/>herda AR_HO_Feriados_Nacionais)]
+        M[Métricas AR_SL_*<br/>AR_DASH_SLA_Chat]
+    end
+    subgraph Integração
+        LEX[Amazon Lex V2<br/>AR_BOT_Recepcao]
+        L1[AR_LF_Paciente_Identificar]
+        L2[AR_LF_Recepcao_Classificar]
+        L3[AR_LF_Pesquisa_Registrar]
+        T1[(AR_TB_Pacientes)]
+        T2[(AR_TB_Pesquisas)]
+        BR[Amazon Bedrock + Guardrail]
+    end
+    P --> E
+    E --> LEX
+    E --> L1 --> T1
+    E --> L2
+    L2 -. quota zero .-> BR
+    E --> H
+    E --> Q
+    Q --> FQ
+    Q --> G
+    G --> A([Agente Ana])
+    A --> D --> L3 --> T2
+    Q --> M --> S([Supervisor])

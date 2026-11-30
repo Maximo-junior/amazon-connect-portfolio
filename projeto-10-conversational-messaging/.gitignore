@@ -1,0 +1,27 @@
+# Exports originais do Connect e pacotes de Lambda: só versões sanitizadas entram no repositório
+*_original.json
+*.zip
+exports/
+
+# Vídeos e áudios brutos
+*.mp4
+*.mov
+*.mp3
+*.wav
+
+# Credenciais e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+credentials
+.aws/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db

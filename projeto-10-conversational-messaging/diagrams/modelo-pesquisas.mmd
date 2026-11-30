@@ -1,0 +1,12 @@
+erDiagram
+    AR_TB_Pesquisas {
+        string contact_id PK "chave de partição"
+        string tipo SK "chave de ordenação: CSAT ou NPS"
+        number nota
+        boolean valida
+        string categoria_nps "PROMOTOR, NEUTRO ou DETRATOR"
+        string canal
+        string paciente_id
+        string fila
+        string registrado_em
+    }

@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph Painel[AR_DASH_SLA_Chat · canal Chat · últimas 8 horas]
+        R[Resumo da operação<br/>volume · primeira resposta · AHT · ASA]
+        T[SLA do chat por fila<br/>uma coluna AR_SL_* por fila, com cores]
+        subgraph Graficos[ ]
+            V[Volume de chats]
+            A[Tempo de espera na fila · ASA]
+        end
+    end
+    R --> T --> Graficos

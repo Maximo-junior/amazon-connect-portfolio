@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor P as Paciente
+    participant F as Flow de entrada
+    participant LX as Lex (AR_BOT_Recepcao)
+    participant LI as AR_LF_Paciente_Identificar
+    participant LC as AR_LF_Recepcao_Classificar
+    participant FQ as AR_CF_Queue_Chat
+    actor A as Agente Ana
+    participant FD as Flow de desconexão
+
+    P->>F: abre o chat
+    F->>P: pede o número do paciente
+    P->>LX: "1001"
+    F->>LI: busca o cadastro
+    LI-->>F: nome, convênio, pendências
+    F->>P: "Olá, Carlos Eduardo! Como posso ajudar?"
+    P->>LX: pedido em texto livre
+    F->>LC: classifica motivo e urgência
+    Note over LC: 1º lista de sinais de alerta<br/>2º IA (bloqueada pela quota)<br/>3º fallback por palavras-chave
+    LC-->>F: intenção, fila, urgência, emergência, resumo
+    F->>F: grava atributos e contact tags
+    alt emergência
+        F->>P: orientação do SAMU 192
+        F->>F: fila Prioritário, urgência ALTA
+    end
+    F->>F: confere o horário da fila
+    F->>FQ: transfere para a fila
+    loop até 3 vezes, a cada 2 minutos
+        FQ->>P: posição na fila
+    end
+    A->>P: assume o chat com a ficha na tela
+    A->>FD: encerra o chat
+    FD->>P: CSAT (1 a 5) e NPS (0 a 10)

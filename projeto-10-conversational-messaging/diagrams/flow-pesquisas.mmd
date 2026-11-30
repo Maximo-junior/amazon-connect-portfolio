@@ -1,0 +1,11 @@
+flowchart LR
+    A([Agente encerra]) --> B[CSAT: nota de 1 a 5]
+    B --> C[Lambda registra CSAT]
+    C --> D[NPS: nota de 0 a 10]
+    D --> E[Lambda registra NPS]
+    E --> F[Agradecimento]
+    F --> G([Desconecta])
+    B -. erro .-> D
+    C -. erro .-> D
+    D -. erro .-> F
+    E -. erro .-> F

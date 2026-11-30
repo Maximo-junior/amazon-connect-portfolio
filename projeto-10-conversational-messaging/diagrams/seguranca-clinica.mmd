@@ -1,0 +1,12 @@
+flowchart TD
+    A[Mensagem do paciente] --> N[Normaliza: minúsculas, sem acento, espaços únicos]
+    N --> R1{Lista de saúde mental?}
+    R1 -->|sim| SM[SAÚDE MENTAL<br/>SAMU 192 e CVV 188 · fila Prioritário · urgência ALTA<br/>origem_alerta = LISTA_SAUDE_MENTAL]
+    R1 -->|não| R2{Lista de emergência?}
+    R2 -->|sim| E[EMERGÊNCIA<br/>SAMU 192 · fila Prioritário · urgência ALTA<br/>origem_alerta = LISTA_EMERGENCIA]
+    R2 -->|não| R3{Pedido clínico?}
+    R3 -->|sim| PC[PEDIDO CLÍNICO<br/>fila Prioritário · urgência MÉDIA · sem alarme]
+    R3 -->|não| IA{Bedrock + Guardrail}
+    IA -->|emergencia = true| E2[EMERGÊNCIA<br/>origem_alerta = IA]
+    IA -->|ok| C[Motivo, urgência e resumo pela IA]
+    IA -->|erro ou throttling| FB[Fallback por palavras-chave]

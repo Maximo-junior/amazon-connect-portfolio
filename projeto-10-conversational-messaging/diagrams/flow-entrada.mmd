@@ -1,0 +1,22 @@
+flowchart TD
+    A([Início]) --> B[Voz, idioma pt-BR, flow logs]
+    B --> C[Eventos: fila, guia da agente, desconexão]
+    C --> D[Lex: pede o número do paciente]
+    D --> E[AR_LF_Paciente_Identificar]
+    E -->|não encontrado| E1[Mensagem de número inválido] --> D
+    E -->|encontrado| F[Grava nome, convênio, pendências]
+    F --> G[Lex: Como posso ajudar?]
+    G --> H[AR_LF_Recepcao_Classificar]
+    H -->|erro| X1[Atributos de segurança<br/>origem_alerta = ERRO_CLASSIFICACAO]
+    X1 --> X2[Mensagem com orientação do SAMU] --> X3[Fila Prioritário] --> K
+    H -->|sucesso| I[Set contact attributes<br/>intencao, urgencia, emergencia, resumo]
+    I --> J[Contact tags<br/>Project, Env, Motivo, Urgencia, Emergencia]
+    J --> EM{emergencia = true?}
+    EM -->|sim| E2[Mensagem do SAMU 192] --> E3[Fila Prioritário] --> K
+    EM -->|não| Q[Set working queue pela classificação]
+    Q --> K{Check hours of operation}
+    K -->|fora do horário| FH[Aviso de horário com SAMU] --> Z([Desconecta])
+    K -->|aberto ou erro| M[Vou transferir você...]
+    M --> T{Transfer to queue}
+    T -->|fila cheia| FC[Fila cheia, com SAMU] --> Z
+    T -->|ok| FILA([Paciente na fila])
