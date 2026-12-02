@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 TABELA = os.environ.get("TABELA_HISTORICO", "AR_TB_HistoricoContatos")
 
 _PACIENTE_VALIDO = re.compile(r"^\d{4,10}$")
-_MOTIVOS = {"AGENDAMENTO", "RESULTADOS", "FINANCEIRO", "PREPARO", "OUVIDORIA", "OUTRO"}
+_MOTIVOS = {"AGENDAMENTO", "RESULTADOS", "FINANCEIRO", "PREPARO", "PRIORITARIO", "OUTRO"}
 _CANAIS = {"CHAT", "WHATSAPP"}
 
 # Cliente criado na fase Init (fora do handler).

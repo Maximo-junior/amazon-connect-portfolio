@@ -143,3 +143,9 @@ def test_log_sem_paciente_id(usar, capsys):
     saida = capsys.readouterr().out
     assert "1001" not in saida
     assert json.loads(saida.strip())["origem"] == "atributo"
+
+
+@pytest.mark.parametrize("motivo", ["AGENDAMENTO", "RESULTADOS", "FINANCEIRO", "PRIORITARIO", "PREPARO"])
+def test_motivos_do_classificador_p10_e_do_p11_passam(usar, motivo):
+    usar([item(1, motivo=motivo)])
+    assert lf.lambda_handler(evento("1001"), None)["motivoAnterior"] == motivo
