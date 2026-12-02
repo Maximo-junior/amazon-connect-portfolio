@@ -11,6 +11,26 @@ resource "aws_dynamodb_table" "pacientes" {
     type = "S"
   }
 
+  # Atributo usado pelo indice de telefone (HMAC do numero, nunca o numero em texto).
+  attribute {
+    name = "telefone_hmac"
+    type = "S"
+  }
+
+  # Indice para achar o paciente pelo WhatsApp sem varrer a tabela.
+  # Projecao minima (LGPD): so o nome, alem das chaves.
+  global_secondary_index {
+    name = "GSI_TelefoneHmac"
+
+    key_schema {
+      attribute_name = "telefone_hmac"
+      key_type       = "HASH"
+    }
+
+    projection_type    = "INCLUDE"
+    non_key_attributes = ["nome"]
+  }
+
   # A AWS recusa apagar a tabela enquanto isto estiver ligado.
   deletion_protection_enabled = true
 
