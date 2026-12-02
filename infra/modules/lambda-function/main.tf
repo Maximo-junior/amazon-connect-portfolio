@@ -24,11 +24,13 @@ data "aws_iam_policy_document" "assume" {
 resource "aws_iam_role" "this" {
   name               = var.role_name
   assume_role_policy = data.aws_iam_policy_document.assume.json
+  tags               = var.tags
 }
 
 resource "aws_cloudwatch_log_group" "this" {
   name              = "/aws/lambda/${var.nome}"
   retention_in_days = var.log_retention_days
+  tags              = var.tags
 }
 
 data "aws_iam_policy_document" "logs" {
@@ -55,12 +57,13 @@ resource "aws_lambda_function" "this" {
   function_name    = var.nome
   role             = aws_iam_role.this.arn
   runtime          = var.runtime
-  architectures    = ["arm64"]
+  architectures    = [var.arquitetura]
   handler          = var.handler
   filename         = data.archive_file.this.output_path
   source_code_hash = data.archive_file.this.output_base64sha256
   memory_size      = var.memory_size
   timeout          = var.timeout
+  tags             = var.tags
 
   dynamic "environment" {
     for_each = length(var.variaveis_ambiente) > 0 ? [1] : []

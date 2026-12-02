@@ -67,3 +67,17 @@ variable "connect_instance_id" {
   type        = string
   default     = null
 }
+
+
+variable "arquitetura" {
+  description = "arm64 (padrao do P11) ou x86_64 (Lambdas herdadas do P10)."
+  type        = string
+  default     = "arm64"
+}
+
+
+variable "tags" {
+  description = "Tags proprias do recurso; sobrescrevem as default_tags (ex.: Projeto e TTL de recursos herdados)."
+  type        = map(string)
+  default     = {}
+}
