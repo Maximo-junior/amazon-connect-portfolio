@@ -30,3 +30,12 @@ venv/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+*.auto.tfvars
