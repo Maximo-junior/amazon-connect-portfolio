@@ -45,8 +45,11 @@ output "idiomas_registrados" {
 # Lambda nova que passar a usar o registro.
 check "lambdas_com_registro_de_idiomas" {
   assert {
-    condition     = contains(module.lambda_emergencia.layers, aws_lambda_layer_version.idiomas.arn)
-    error_message = "AR_LF_Emergencia_Verificar le /opt/idiomas, mas nao tem a AR_LAYER_Idiomas anexada."
+    condition = alltrue([
+      for camadas in [module.lambda_emergencia.layers, module.lambda_idioma.layers] :
+      contains(camadas, aws_lambda_layer_version.idiomas.arn)
+    ])
+    error_message = "Toda Lambda que le /opt/idiomas precisa da AR_LAYER_Idiomas anexada (emergencia, idioma)."
   }
 }
 
