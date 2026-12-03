@@ -82,3 +82,38 @@ module "mod_consultar_recontato" {
     horasDesde     = ""
   }
 }
+
+
+module "mod_identificar_paciente" {
+  source = "../../modules/connect-tool-module"
+
+  instance_arn     = data.aws_connect_instance.ares.arn
+  nome             = "AR_MOD_IdentificarPaciente"
+  descricao        = "Ferramenta: identifica o paciente pelo telefone do WhatsApp ou pelo codigo do chat web e grava pacienteId no contato. Chama AR_LF_Paciente_IdentificarV2."
+  lambda_arn       = module.lambda_paciente.function_arn
+  descricao_versao = "v1 - criado pelo Terraform (connect-tool-module com gravar_atributos)"
+  tags             = local.tags_modulos
+
+  entradas = {
+    codigoPaciente = "Codigo de 4 a 10 digitos que o paciente informou no chat web. No WhatsApp, envie vazio: o telefone vem do contato."
+  }
+  entradas_obrigatorias = []
+
+  saidas = {
+    status       = "ENCONTRADO, NAO_ENCONTRADO ou ERRO. Fora de ENCONTRADO, nao invente dados: peca o codigo uma vez ou ofereca um atendente."
+    pacienteId   = "Identificador interno. Ja gravado no contato quando ENCONTRADO; nao repita ao paciente."
+    primeiroNome = "Primeiro nome do paciente, para cumprimentar. Vazio quando nao encontrado."
+  }
+  saida_falha = {
+    status       = "ERRO"
+    pacienteId   = ""
+    primeiroNome = ""
+  }
+
+  # So o pacienteId vai para o contato (principio da necessidade): e o que as
+  # outras ferramentas (recontato, pesquisa, historico) leem.
+  gravar_atributos = {
+    quando_status = "ENCONTRADO"
+    atributos     = { pacienteId = "pacienteId" }
+  }
+}
