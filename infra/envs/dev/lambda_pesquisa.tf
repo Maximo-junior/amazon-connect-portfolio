@@ -31,12 +31,7 @@ module "lambda_pesquisa" {
   }
 }
 
-# Politica gerenciada ampla, herdada do P10. Importada agora para ser
-# removida (desanexada) de forma controlada na fase 2.
-resource "aws_iam_role_policy_attachment" "pesquisa_basic_execution" {
-  role       = "AR_ROLE_Lambda_Pesquisa"
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-}
+
 
 import {
   to = module.lambda_pesquisa.aws_iam_role.this
@@ -63,7 +58,3 @@ import {
   id = "${data.aws_connect_instance.ares.id},arn:aws:lambda:${var.aws_region}:${data.aws_caller_identity.atual.account_id}:function:AR_LF_Pesquisa_Registrar"
 }
 
-import {
-  to = aws_iam_role_policy_attachment.pesquisa_basic_execution
-  id = "AR_ROLE_Lambda_Pesquisa/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-}
