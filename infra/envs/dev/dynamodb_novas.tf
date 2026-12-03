@@ -37,32 +37,29 @@ resource "aws_dynamodb_table" "preparo_exames" {
   }
 }
 
-# Conteudo ficticio e generico. Cada texto termina pedindo confirmacao com a equipe.
+# Itens de AR_TB_PreparoExames gerados do registro config/idiomas (ADR-P11-03).
+# Os textos (ficticios, genericos e revisados) ficam SO no registro: nada de
+# copia aqui. A lista de exames e a do idioma padrao.
+# Cada item ganha o mapa `textos` com uma entrada por idioma que tenha texto
+# aprovado para o exame. Novo idioma = novo JSON em config/idiomas; este
+# arquivo nao muda.
 locals {
   preparos = {
-    GLICEMIA_JEJUM = {
-      nome  = "Glicemia de jejum"
-      texto = "Este exame normalmente pede jejum. Agua costuma ser liberada. O tempo exato de jejum e informado no agendamento. Em caso de duvida, confirme com a equipe da Ares."
-    }
-    HEMOGRAMA = {
-      nome  = "Hemograma"
-      texto = "Na maioria dos casos nao exige jejum, mas pode haver orientacao especifica no seu pedido. Em caso de duvida, confirme com a equipe da Ares."
-    }
-    COLESTEROL_TOTAL = {
-      nome  = "Colesterol total"
-      texto = "A necessidade de jejum depende da orientacao do seu medico e do laboratorio. Traga o pedido medico no dia. Em caso de duvida, confirme com a equipe da Ares."
-    }
-    URINA_TIPO1 = {
-      nome  = "Urina tipo 1"
-      texto = "Use o frasco fornecido pela Ares e siga as instrucoes de coleta entregues no agendamento. Em caso de duvida, confirme com a equipe da Ares."
-    }
-    TSH = {
-      nome  = "TSH"
-      texto = "Informe a equipe sobre medicamentos de uso continuo antes da coleta. A necessidade de jejum e informada no agendamento. Em caso de duvida, confirme com a equipe da Ares."
+    for exame, base in local.idiomas[local.idioma_padrao].preparo : exame => {
+      for idioma, cfg in local.idiomas : idioma => {
+        M = {
+          nome_exame    = { S = cfg.preparo[exame].nome }
+          texto_preparo = { S = cfg.preparo[exame].texto }
+          versao        = { N = tostring(cfg.preparo[exame].versao) }
+          aprovado_por  = { S = cfg.preparo[exame].aprovado_por }
+        }
+      } if contains(keys(cfg.preparo), exame)
     }
   }
 }
 
+# As chaves do for_each (GLICEMIA_JEJUM, HEMOGRAMA...) sao as mesmas de antes,
+# por isso o Terraform atualiza os itens em vez de apagar e recriar.
 resource "aws_dynamodb_table_item" "preparo" {
   for_each = local.preparos
 
@@ -71,10 +68,7 @@ resource "aws_dynamodb_table_item" "preparo" {
 
   item = jsonencode({
     exame_codigo  = { S = each.key }
-    nome_exame    = { S = each.value.nome }
-    texto_preparo = { S = each.value.texto }
-    versao        = { N = "1" }
-    aprovado_por  = { S = "Equipe de enfermagem Ares (ficticia)" }
-    atualizado_em = { S = "2026-12-02" }
+    textos        = { M = each.value }
+    atualizado_em = { S = "2026-12-03" }
   })
 }

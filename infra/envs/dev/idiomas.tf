@@ -49,3 +49,9 @@ check "lambdas_com_registro_de_idiomas" {
     error_message = "AR_LF_Emergencia_Verificar le /opt/idiomas, mas nao tem a AR_LAYER_Idiomas anexada."
   }
 }
+
+# Idioma padrao vem do registro (o unico com "padrao": true).
+# one() falha no plan se houver zero ou mais de um padrao.
+locals {
+  idioma_padrao = one([for codigo, cfg in local.idiomas : codigo if cfg.padrao])
+}

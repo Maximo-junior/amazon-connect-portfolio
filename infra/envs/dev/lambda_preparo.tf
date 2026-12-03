@@ -22,5 +22,6 @@ module "lambda_preparo" {
 
   variaveis_ambiente = {
     TABELA_PREPARO = aws_dynamodb_table.preparo_exames.name
+    IDIOMA_PADRAO  = local.idioma_padrao
   }
 }
