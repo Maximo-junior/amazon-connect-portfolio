@@ -9,6 +9,11 @@ por idioma do registro config/idiomas. A Lambda le o idioma do contato e busca
 so aquela entrada. Se o exame nao tem texto aprovado nesse idioma, a resposta
 e NAO_ENCONTRADO: texto clinico nunca e traduzido na hora nem entregue em
 outro idioma. Idioma vazio ou mal formado cai no idioma padrao.
+
+A projecao inclui exame_codigo de proposito: quando o item existe mas nao tem
+o idioma pedido, o DynamoDB nao devolve Item so com textos.<idioma> (verificado
+em 03/12/2026). Com a chave na projecao, o log separa "exame fora da lista" de
+"sem texto no idioma".
 """
 import json
 import os
@@ -73,7 +78,7 @@ def lambda_handler(event, context):
         resultado = _dynamodb.get_item(
             TableName=TABELA,
             Key={"exame_codigo": {"S": codigo}},
-            ProjectionExpression="textos.#idi",
+            ProjectionExpression="exame_codigo, textos.#idi",
             ExpressionAttributeNames={"#idi": idioma},
         )
     except Exception as erro:  # falha segura: o agente oferece atendente

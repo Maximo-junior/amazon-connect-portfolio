@@ -34,10 +34,12 @@ class DynamoFalso:
         if item is None:
             return {}
         idioma = kw["ExpressionAttributeNames"]["#idi"]
+        codigo = kw["Key"]["exame_codigo"]["S"]
+        resposta = {"exame_codigo": {"S": codigo}}  # a chave sempre volta
         textos = item.get("textos", {}).get("M", {})
-        if idioma not in textos:
-            return {"Item": {}}  # item existe, mas a projecao nao achou nada
-        return {"Item": {"textos": {"M": {idioma: textos[idioma]}}}}
+        if idioma in textos:
+            resposta["textos"] = {"M": {idioma: textos[idioma]}}
+        return {"Item": resposta}
 
 
 @pytest.fixture
@@ -134,7 +136,7 @@ def test_codigo_invalido_nao_consulta(banco, entrada_codigo):
 def test_busca_so_o_idioma_pedido(banco):
     lf.lambda_handler(evento("GLICEMIA_JEJUM", "en_US"), None)
     chamada = banco.chamadas[0]
-    assert chamada["ProjectionExpression"] == "textos.#idi"
+    assert chamada["ProjectionExpression"] == "exame_codigo, textos.#idi"
     assert chamada["ExpressionAttributeNames"] == {"#idi": "en_US"}
 
 
@@ -154,3 +156,15 @@ def test_log_sem_texto_de_preparo(banco, capsys):
 def test_respostas_so_com_strings(banco):
     for ev in [evento("GLICEMIA_JEJUM", "en_US"), evento("RESSONANCIA"), evento("x")]:
         assert all(isinstance(v, str) for v in lf.lambda_handler(ev, None).values())
+
+
+def _ultimo_log(capsys):
+    return json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+
+
+def test_log_diferencia_sem_traducao(banco, capsys):
+    lf.lambda_handler(evento("TSH_INEXISTENTE", "en_US"), None)
+    assert _ultimo_log(capsys)["motivo_log"] == "exame_fora_da_lista"
+    lf.lambda_handler(evento("SO_PORTUGUES", "en_US"), None)
+    log = _ultimo_log(capsys)
+    assert log["motivo_log"] == "sem_texto_no_idioma" and log["exame"] == "SO_PORTUGUES"
