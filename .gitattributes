@@ -2,3 +2,6 @@
 *.png binary
 *.jpg binary
 *.zip binary
+# Conteudo exportado do Amazon Connect: comparado byte a byte pelo Terraform.
+# -text = o Git nunca converte quebras de linha nesses arquivos.
+connect/modules/** -text
