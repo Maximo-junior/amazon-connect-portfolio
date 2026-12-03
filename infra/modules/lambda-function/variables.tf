@@ -81,3 +81,10 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+
+variable "layers" {
+  description = "ARNs de Lambda layers (ex.: AR_LAYER_Idiomas). Vazio = nenhuma."
+  type        = list(string)
+  default     = []
+}

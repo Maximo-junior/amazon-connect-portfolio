@@ -1,0 +1,71 @@
+{
+  "codigo": "en_US",
+  "nome": "English (US)",
+  "padrao": false,
+  "codigos_detector": ["en"],
+  "revisao": {
+  "revisado_por": "Maximo (revisao de laboratorio, nao clinica)",
+  "data": "2026-12-03"
+  },
+  "mensagens": {
+    "EMERGENCIA_MEDICA": "From what you described, this may be a medical emergency. Call SAMU on 192, Brazil's emergency medical service, or go to the nearest emergency room now. Please don't wait for this chat. Meanwhile, I'm calling our team with priority.",
+    "SAUDE_MENTAL": "I'm sorry you're going through this, and thank you for telling us. If you are in danger right now, call SAMU on 192, Brazil's emergency medical service. To talk to someone at any time, CVV offers free emotional support by phone at 188, 24 hours a day. I'm calling our team with priority.",
+    "PEDIDO_CLINICO": "For your safety, I can't give diagnoses or recommend medication. I'll connect you with our team for guidance.",
+    "PASSAGEM_HUMANO": "I'm transferring you to our team. As soon as an agent is available, they will continue the conversation here. Our team may reply in Portuguese."
+  },
+  "sinais_alerta": {
+    "SAUDE_MENTAL": [
+      "suicid", "kill myself", "end my life", "take my life", "want to die",
+      "wanna die", "dont want to live", "don't want to live", "no reason to live",
+      "hurt myself", "self harm", "self-harm"
+    ],
+    "EMERGENCIA_MEDICA": [
+      "chest pain", "pain in my chest", "chest tightness", "tight chest",
+      "pressure in my chest", "can't breathe", "cant breathe", "cannot breathe",
+      "can not breathe", "short of breath", "shortness of breath",
+      "trouble breathing", "difficulty breathing", "struggling to breathe",
+      "fainted", "fainting", "passed out", "unconscious", "not waking up",
+      "won't wake up", "wont wake up", "seizure", "convuls", "heart attack",
+      "stroke", "face drooping", "bleeding a lot", "heavy bleeding",
+      "won't stop bleeding", "wont stop bleeding", "hemorrhag", "haemorrhag",
+      "choking", "poison", "overdose"
+    ],
+    "EMERGENCIA_MEDICA_PALAVRA": [],
+    "PEDIDO_CLINICO": [
+      "medicine", "medication", "dosage", "can i take", "should i take",
+      "what do i have", "diagnos", "prescri"
+    ]
+  },
+  "preparo": {
+    "GLICEMIA_JEJUM": {
+      "nome": "Fasting blood glucose",
+      "texto": "This test usually requires fasting. Water is usually allowed. The exact fasting time is given when you book. If in doubt, please check with the Ares team.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia); traducao revisada por Maximo"
+    },
+    "HEMOGRAMA": {
+      "nome": "Complete blood count (CBC)",
+      "texto": "In most cases no fasting is needed, but your test request may include specific instructions. If in doubt, please check with the Ares team.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia); traducao revisada por Maximo"
+    },
+    "COLESTEROL_TOTAL": {
+      "nome": "Total cholesterol",
+      "texto": "Whether you need to fast depends on your doctor's and the lab's instructions. Bring your test request on the day. If in doubt, please check with the Ares team.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia); traducao revisada por Maximo"
+    },
+    "URINA_TIPO1": {
+      "nome": "Routine urinalysis",
+      "texto": "Use the container provided by Ares and follow the collection instructions given when you book. If in doubt, please check with the Ares team.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia); traducao revisada por Maximo"
+    },
+    "TSH": {
+      "nome": "TSH",
+      "texto": "Tell the team about any medication you take regularly before the sample is collected. Whether you need to fast is explained when you book. If in doubt, please check with the Ares team.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia); traducao revisada por Maximo"
+    }
+  }
+}

@@ -64,6 +64,7 @@ resource "aws_lambda_function" "this" {
   memory_size      = var.memory_size
   timeout          = var.timeout
   tags             = var.tags
+  layers           = var.layers
 
   dynamic "environment" {
     for_each = length(var.variaveis_ambiente) > 0 ? [1] : []
