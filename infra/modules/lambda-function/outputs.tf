@@ -9,3 +9,7 @@ output "function_arn" {
 output "role_name" {
   value = aws_iam_role.this.name
 }
+
+output "layers" {
+  value = aws_lambda_function.this.layers
+}

@@ -12,6 +12,7 @@ module "lambda_emergencia" {
   role_name           = "AR_ROLE_Lambda_Emergencia"
   log_policy_name     = "AR_POL_LogsEmergencia"
   connect_instance_id = data.aws_connect_instance.ares.id
+  layers              = [aws_lambda_layer_version.idiomas.arn]
 }
 
 moved {

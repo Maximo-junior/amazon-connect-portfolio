@@ -28,9 +28,14 @@
       "won't wake up", "wont wake up", "seizure", "convuls", "heart attack",
       "stroke", "face drooping", "bleeding a lot", "heavy bleeding",
       "won't stop bleeding", "wont stop bleeding", "hemorrhag", "haemorrhag",
-      "choking", "poison", "overdose"
+      "choking", "poison", "overdose","chest hurts", "chest is hurting", "hard to breathe",
+       "catch my breath","not breathing", "stopped breathing", "collapsed", "blue lips"
     ],
-    "EMERGENCIA_MEDICA_PALAVRA": [],
+        "EMERGENCIA_MEDICA_PALAVRA": [
+      "\\bchest\\b.{0,25}\\b(hurts?|hurting|pain|aches?|aching)\\b",
+      "\\b(pain|hurts?|hurting|aches?|aching)\\b.{0,25}\\bchest\\b",
+      "\\blips?\\b.{0,15}\\b(blue|purple)\\b"
+    ],
     "PEDIDO_CLINICO": [
       "medicine", "medication", "dosage", "can i take", "should i take",
       "what do i have", "diagnos", "prescri"

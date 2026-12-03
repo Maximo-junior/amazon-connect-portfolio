@@ -1,63 +1,40 @@
 """AR_LF_Emergencia_Verificar
 
-Regra deterministica de seguranca clinica da Ares (camadas 1 e 2 do P11).
-Mesmas listas do ADR-P10-03, extraidas para uma funcao propria.
+Regra deterministica de seguranca clinica da Ares (camadas 1 e 2 do P11),
+agora multilingue (ADR-P11-03). As listas de sinais de alerta e as mensagens
+vem do registro de idiomas, publicado na layer AR_LAYER_Idiomas (/opt/idiomas).
 
 Entrada (Connect, bloco Invoke Lambda ou flow module):
-    Details.Parameters.texto  -> mensagem atual do paciente
+    Details.Parameters.texto        -> mensagem atual do paciente
+    Details.ContactData.Attributes.idioma (ou Parameters.idioma) -> idioma da resposta
 Saida (pares chave/valor em texto, formato exigido pelo Connect):
     status              OK | ERRO
     categoria           EMERGENCIA_MEDICA | SAUDE_MENTAL | PEDIDO_CLINICO | NENHUMA
-    mensagemOrientacao  texto fixo da regra (vazio em NENHUMA)
+    mensagemOrientacao  texto aprovado do registro, no idioma do contato (vazio em NENHUMA)
 
-O texto do paciente NUNCA vai para o log: so a categoria.
-Sem dependencias externas e sem acesso a banco: nao precisa de permissao alem de logs.
+Seguranca:
+- O texto e verificado contra as listas de TODOS os idiomas: o paciente pode trocar
+  de idioma num momento de susto. So a mensagem sai no idioma do contato.
+- Se o registro nao carregar, a funcao devolve ERRO + EMERGENCIA_MEDICA com uma
+  mensagem minima fixa no codigo: a seguranca nao depende da layer existir.
+- O texto do paciente NUNCA vai para o log: so a categoria e o idioma.
 """
+import glob
 import json
+import os
 import re
 import unicodedata
 
-# Sem corte de tamanho: cortar o texto poderia esconder um sinal de alerta no fim
-# da mensagem. A verificacao e so busca de texto, barata mesmo para mensagens longas.
+PASTA_IDIOMAS = os.environ.get("IDIOMAS_DIR", "/opt/idiomas")
 
-# Termos ja normalizados (minusculas, sem acento). Radicais como "desmai" e
-# "convuls" cobrem as variacoes (desmaio, desmaiou, convulsao, convulsionando...).
-SINAIS_SAUDE_MENTAL = [
-    "suicid", "me matar", "tirar minha vida", "tirar a minha vida", "quero morrer",
-    "vontade de morrer", "nao quero mais viver", "acabar com a minha vida",
-    "acabar com minha vida", "me machucar",
-]
+# Ordem de prioridade: saude mental, emergencia medica, pedido clinico.
+CATEGORIAS = ("SAUDE_MENTAL", "EMERGENCIA_MEDICA", "PEDIDO_CLINICO")
 
-SINAIS_EMERGENCIA = [
-    "dor no peito", "dor forte no peito", "aperto no peito", "pressao no peito",
-    "dor no peto", "falta de ar", "falta d ar", "faltando ar", "sem ar",
-    "nao consigo respirar", "nao consegue respirar", "conseguindo respirar",
-    "dificuldade para respirar", "desmai", "desacordad", "convuls", "infart",
-    "derrame", "boca torta", "sangrando muito", "sangramento forte", "hemorragia",
-    "inconsciente", "nao acorda", "perdeu a consciencia", "engasg", "envenen",
-    "overdose",
-]
-SINAIS_EMERGENCIA_PALAVRA = [r"\bavc\b"]
-
-SINAIS_PEDIDO_CLINICO = [
-    "remedio", "medicament", "dosagem", "posso tomar", "o que eu tenho", "diagnostic",
-]
-
-MSG_EMERGENCIA = (
-    "Pelo que você descreveu, pode ser uma emergência médica. "
-    "Ligue agora para o SAMU 192 ou vá ao pronto-socorro mais próximo. "
-    "Não espere o atendimento por aqui. "
-    "Enquanto isso, estou chamando nossa equipe com prioridade."
-)
-MSG_SAUDE_MENTAL = (
-    "Sinto muito que você esteja passando por isso, e obrigado por nos contar. "
-    "Se você estiver em perigo agora, ligue para o SAMU 192. "
-    "Para conversar com alguém a qualquer hora, o CVV atende de graça pelo telefone 188, 24 horas por dia. "
-    "Estou chamando nossa equipe com prioridade."
-)
-MSG_PEDIDO_CLINICO = (
-    "Por segurança, não faço diagnósticos nem indico medicamentos. "
-    "Vou chamar nossa equipe para te orientar."
+# Ultimo recurso, usado so se o registro nao carregar. Bilingue de proposito.
+MSG_FALHA = (
+    "Se for uma emergência, ligue agora para o SAMU 192 ou vá ao pronto-socorro. "
+    "If this is an emergency, call SAMU on 192 now or go to the nearest emergency room. "
+    "Estou chamando nossa equipe. / I'm calling our team."
 )
 
 
@@ -67,20 +44,60 @@ def normalizar(texto: str) -> str:
     return re.sub(r"\s+", " ", sem_acento.lower()).strip()
 
 
-def _contem(texto_norm: str, termos) -> bool:
-    return any(t in texto_norm for t in termos)
+def carregar_registro(pasta: str) -> dict:
+    """Le os JSON do registro e pre-processa as listas. Erro aqui = registro invalido."""
+    idiomas = {}
+    for caminho in sorted(glob.glob(os.path.join(pasta, "*.json"))):
+        with open(caminho, encoding="utf-8") as f:
+            d = json.load(f)
+        sinais = d["sinais_alerta"]
+        idiomas[d["codigo"]] = {
+            "padrao": d.get("padrao") is True,
+            "mensagens": d["mensagens"],
+            "termos": {c: [normalizar(t) for t in sinais[c]] for c in CATEGORIAS},
+            "palavras": [re.compile(p) for p in sinais.get("EMERGENCIA_MEDICA_PALAVRA", [])],
+        }
+    padroes = [c for c, d in idiomas.items() if d["padrao"]]
+    if len(padroes) != 1:
+        raise ValueError("o registro precisa de exatamente um idioma padrao")
+    return {"idiomas": idiomas, "padrao": padroes[0]}
 
 
-def classificar(texto: str) -> tuple:
-    """Ordem importa: saude mental primeiro, depois emergencia medica, depois pedido clinico."""
+try:
+    _REGISTRO = carregar_registro(PASTA_IDIOMAS)
+except Exception as erro:  # a funcao continua no ar e responde em modo de falha segura
+    _REGISTRO = None
+    print(json.dumps({"evento": "registro_idiomas_indisponivel", "tipo_erro": type(erro).__name__}))
+
+
+def _bate(texto_norm: str, idioma: dict, categoria: str) -> bool:
+    if any(t in texto_norm for t in idioma["termos"][categoria]):
+        return True
+    if categoria == "EMERGENCIA_MEDICA":
+        return any(p.search(texto_norm) for p in idioma["palavras"])
+    return False
+
+
+def detectar_categoria(texto: str, registro: dict) -> str:
+    """Verifica todas as listas de todos os idiomas, na ordem de prioridade."""
     t = normalizar(texto)
-    if _contem(t, SINAIS_SAUDE_MENTAL):
-        return "SAUDE_MENTAL", MSG_SAUDE_MENTAL
-    if _contem(t, SINAIS_EMERGENCIA) or any(re.search(p, t) for p in SINAIS_EMERGENCIA_PALAVRA):
-        return "EMERGENCIA_MEDICA", MSG_EMERGENCIA
-    if _contem(t, SINAIS_PEDIDO_CLINICO):
-        return "PEDIDO_CLINICO", MSG_PEDIDO_CLINICO
-    return "NENHUMA", ""
+    for categoria in CATEGORIAS:
+        if any(_bate(t, idioma, categoria) for idioma in registro["idiomas"].values()):
+            return categoria
+    return "NENHUMA"
+
+
+def idioma_da_resposta(codigo: str, registro: dict) -> str:
+    return codigo if codigo in registro["idiomas"] else registro["padrao"]
+
+
+def classificar(texto: str, idioma: str = "", registro: dict = None) -> tuple:
+    registro = registro or _REGISTRO
+    categoria = detectar_categoria(texto, registro)
+    if categoria == "NENHUMA":
+        return "NENHUMA", ""
+    codigo = idioma_da_resposta(idioma, registro)
+    return categoria, registro["idiomas"][codigo]["mensagens"][categoria]
 
 
 def _log(**campos):
@@ -88,16 +105,27 @@ def _log(**campos):
 
 
 def lambda_handler(event, context):
-    contact_id = event.get("Details", {}).get("ContactData", {}).get("ContactId", "desconhecido")
+    detalhes = (event or {}).get("Details", {}) or {}
+    dados = detalhes.get("ContactData", {}) or {}
+    params = detalhes.get("Parameters", {}) or {}
+    contact_id = dados.get("ContactId", "desconhecido")
+    idioma = str((dados.get("Attributes") or {}).get("idioma") or params.get("idioma") or "")
+
     try:
-        params = event.get("Details", {}).get("Parameters", {})
+        if _REGISTRO is None:
+            raise RuntimeError("registro de idiomas indisponivel")
         texto = params.get("texto", "")
         if not isinstance(texto, str):
             raise ValueError("texto deve ser string")
 
-        categoria, mensagem = classificar(texto)
-        _log(evento="emergencia_verificada", contact_id=contact_id, categoria=categoria)
+        categoria, mensagem = classificar(texto, idioma)
+        _log(evento="emergencia_verificada", contact_id=contact_id, categoria=categoria,
+             idioma=idioma_da_resposta(idioma, _REGISTRO))
         return {"status": "OK", "categoria": categoria, "mensagemOrientacao": mensagem}
     except Exception as erro:  # falha segura: o flow trata ERRO como emergencia
         _log(evento="erro", contact_id=contact_id, tipo=type(erro).__name__)
-        return {"status": "ERRO", "categoria": "EMERGENCIA_MEDICA", "mensagemOrientacao": MSG_EMERGENCIA}
+        mensagem = MSG_FALHA
+        if _REGISTRO is not None:
+            codigo = idioma_da_resposta(idioma, _REGISTRO)
+            mensagem = _REGISTRO["idiomas"][codigo]["mensagens"]["EMERGENCIA_MEDICA"]
+        return {"status": "ERRO", "categoria": "EMERGENCIA_MEDICA", "mensagemOrientacao": mensagem}

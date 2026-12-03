@@ -38,3 +38,14 @@ resource "aws_lambda_layer_version" "idiomas" {
 output "idiomas_registrados" {
   value = sort(keys(local.idiomas))
 }
+
+
+# Toda Lambda que le /opt/idiomas precisa da layer. Sem ela, a emergencia entra em
+# falha segura e trata qualquer mensagem como emergencia. Acrescente aqui cada
+# Lambda nova que passar a usar o registro.
+check "lambdas_com_registro_de_idiomas" {
+  assert {
+    condition     = contains(module.lambda_emergencia.layers, aws_lambda_layer_version.idiomas.arn)
+    error_message = "AR_LF_Emergencia_Verificar le /opt/idiomas, mas nao tem a AR_LAYER_Idiomas anexada."
+  }
+}

@@ -26,9 +26,15 @@
       "dificuldade para respirar", "desmai", "desacordad", "convuls", "infart",
       "derrame", "boca torta", "sangrando muito", "sangramento forte", "hemorragia",
       "inconsciente", "nao acorda", "perdeu a consciencia", "engasg", "envenen",
-      "overdose"
+      "overdose","peito doendo", "peito doi", "doi o peito", "doendo o peito",
+      "parou de respirar", "nao esta respirando", "labios roxos", "desabou"
     ],
-    "EMERGENCIA_MEDICA_PALAVRA": ["\\bavc\\b"],
+        "EMERGENCIA_MEDICA_PALAVRA": [
+      "\\bavc\\b",
+      "\\bpeito\\b.{0,25}\\b(doendo|doi|doer|dor)\\b",
+      "\\b(doendo|doi|doer|dor)\\b.{0,25}\\bpeito\\b",
+      "\\blabios?\\b.{0,15}\\b(roxos?|azuis|azulados?)\\b"
+    ],
     "PEDIDO_CLINICO": [
       "remedio", "medicament", "dosagem", "posso tomar", "o que eu tenho", "diagnostic"
     ]
