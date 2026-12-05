@@ -1,0 +1,131 @@
+{
+  "flowId": "ARFLFallback",
+  "nodes": {
+    "088afcd2-48bd-4422-8ca4-aafa19f64427": {
+      "nodeId": "088afcd2-48bd-4422-8ca4-aafa19f64427",
+      "childNodes": [
+        {
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "escalate",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [
+          {
+            "type": "context",
+            "name": "motivoContato",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "OUTRO"
+            }
+          },
+          {
+            "type": "context",
+            "name": "resumoIA",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "Falha da aplicação: ler a conversa"
+            }
+          }
+        ],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": 181.3333333333333,
+        "y": -381.66666666666663,
+        "width": 240,
+        "height": 201,
+        "isMinimized": false
+      }
+    },
+    "0939e164-4d7d-4db5-9422-80f8ed109698": {
+      "nodeId": "0939e164-4d7d-4db5-9422-80f8ed109698",
+      "childNodes": [
+        {
+          "nodeId": "582ca4a0-d55f-4f75-9ba7-57ae06d62ff3",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "start",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -400,
+        "y": -300,
+        "width": 240,
+        "height": 244,
+        "isMinimized": false
+      }
+    },
+    "582ca4a0-d55f-4f75-9ba7-57ae06d62ff3": {
+      "nodeId": "582ca4a0-d55f-4f75-9ba7-57ae06d62ff3",
+      "childNodes": [
+        {
+          "nodeId": "088afcd2-48bd-4422-8ca4-aafa19f64427",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "7b6d561e-2841-4686-9c2a-58480486742d",
+          "body": "Desculpe, tive um problema aqui. Vou te passar para um atendente.",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -164,
+        "y": -339,
+        "width": 240,
+        "height": 145,
+        "isMinimized": false
+      }
+    }
+  },
+  "description": "",
+  "aiDescription": "",
+  "untrained": true,
+  "slotTypes": [],
+  "metadata": {
+    "path": "",
+    "tags": [],
+    "scopeTagsCache": {}
+  },
+  "mainLanguageCode": "pt-BR",
+  "languageCodes": [
+    "pt-BR",
+    "en-US"
+  ],
+  "mirroring": "none"
+}
