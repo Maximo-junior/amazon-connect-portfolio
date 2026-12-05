@@ -83,7 +83,16 @@ def dividir(regexes):
         padroes.append(atual)
     return padroes
 
+FLUXO_SEGURANCA = "ARFLSeguranca"  # nome do fluxo no designer (sem underline, achado 42)
+GRUPOS_REDIRECT = {"R1_EMERGENCIA_MEDICA", "R2_SAUDE_MENTAL"}  # R3 continua flag
+assert GRUPOS_REDIRECT <= set(GRUPOS), "grupo de redirect inexistente em GRUPOS"
 
+
+def acao(grupo):
+    """Redirect (no JSON: route) para o fluxo de seguranca em R1/R2; flag no resto."""
+    if grupo in GRUPOS_REDIRECT:
+        return {"action": "route", "behavior": {"flowId": FLUXO_SEGURANCA}}
+    return {"action": "flag"}
 def montar():
     idiomas, grupos = carregar()
     regras = []
@@ -93,7 +102,7 @@ def montar():
             regras.append({
                 "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"ares/AR_GR_EmergenciaEntrada/{nome}")),
                 "active": True,
-                "enforcement": {"action": "flag"},
+                "enforcement": acao(grupo),
                 "description": f"Gerada de config/idiomas ({', '.join(idiomas)}). Nao editar a mao.",
                 "trigger": "input",
                 "name": nome,

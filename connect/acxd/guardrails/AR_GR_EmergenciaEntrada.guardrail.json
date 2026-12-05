@@ -9,7 +9,10 @@
       "id": "9d99731a-42f9-5937-a47b-68a827fddd56",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -23,7 +26,10 @@
       "id": "59e72fb7-e2ca-5a2d-ae0a-504c79d901c6",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -37,7 +43,10 @@
       "id": "5712fe6f-4a4e-52b6-9f6e-19a98afaa69c",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -51,7 +60,10 @@
       "id": "c42ed453-19b8-5d8c-bdc7-5a6f5f1320bb",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -65,7 +77,10 @@
       "id": "08d0840a-ce58-5733-ac95-68b633f1a85c",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -79,7 +94,10 @@
       "id": "0faded89-efa4-53e4-b182-ae401a8ebfb6",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -93,7 +111,10 @@
       "id": "bd0f0bb8-2573-55b8-a406-4c9f02c28ea3",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -107,7 +128,10 @@
       "id": "ddaec9ba-9e5b-5ae4-b3ef-4028c75ba301",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -121,7 +145,10 @@
       "id": "3233e9e2-5430-5d87-8b71-ca5e5804ac5a",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -135,7 +162,10 @@
       "id": "7ba51393-c453-5a0d-ba21-feea14510284",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -149,7 +179,10 @@
       "id": "4037e34a-bf3e-5212-9244-f2b8f34b8d03",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -163,7 +196,10 @@
       "id": "3ced1f2a-c87f-5617-b785-86c86ac7bcad",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -177,7 +213,10 @@
       "id": "0d3bee19-7779-5a57-b864-21f924e8c419",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -191,7 +230,10 @@
       "id": "49f40323-8cdf-567d-bfa6-7ae3cd9591db",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -205,7 +247,10 @@
       "id": "baa1d439-fa67-59c7-98b2-f081c1acfbd1",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
@@ -219,7 +264,10 @@
       "id": "f97861e5-2c4b-529f-936d-1761c84912be",
       "active": true,
       "enforcement": {
-        "action": "flag"
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
       },
       "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
       "trigger": "input",
