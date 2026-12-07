@@ -339,6 +339,72 @@
             "unit": 60
           }
         }
+      },
+      "Verificar emergencia inicial": {
+        "position": {
+          "x": 760,
+          "y": -560
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "AR_MOD_VerificarEmergencia",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "AR_MOD_VerificarEmergencia"
+      },
+      "Emergencia inicial?": {
+        "position": {
+          "x": 1000,
+          "y": -560
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "4031ff36-c948-4fe3-8fb6-9029756e1161",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "NENHUMA"
+          }
+        ]
+      },
+      "Msg emergencia inicial": {
+        "position": {
+          "x": 1240,
+          "y": -640
+        },
+        "isFriendlyName": true
+      },
+      "Msg emergencia falha": {
+        "position": {
+          "x": 1000,
+          "y": -760
+        },
+        "isFriendlyName": true
+      },
+      "Marcar emergencia inicial": {
+        "position": {
+          "x": 1480,
+          "y": -560
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "categoriaSeguranca": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "categoriaSeguranca"
+        ]
       }
     },
     "Annotations": [],
@@ -688,10 +754,10 @@
       "Identifier": "Idioma da sessao en-US",
       "Type": "UpdateContactData",
       "Transitions": {
-        "NextAction": "Recepcionista IA",
+        "NextAction": "Verificar emergencia inicial",
         "Errors": [
           {
-            "NextAction": "Recepcionista IA",
+            "NextAction": "Verificar emergencia inicial",
             "ErrorType": "NoMatchingError"
           }
         ]
@@ -732,10 +798,10 @@
       "Identifier": "Idioma da sessao pt-BR",
       "Type": "UpdateContactData",
       "Transitions": {
-        "NextAction": "Recepcionista IA",
+        "NextAction": "Verificar emergencia inicial",
         "Errors": [
           {
-            "NextAction": "Recepcionista IA",
+            "NextAction": "Verificar emergencia inicial",
             "ErrorType": "NoMatchingError"
           }
         ]
@@ -789,6 +855,112 @@
                 "Escalation"
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/flow-module/<MOD_VERIFICAR_EMERGENCIA_ID>:$LATEST",
+        "Input": {
+          "texto": "$.Media.InitialMessage"
+        }
+      },
+      "Identifier": "Verificar emergencia inicial",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Emergencia inicial?",
+        "Errors": [
+          {
+            "NextAction": "Emergencia inicial?",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Msg emergencia falha",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Modules.ResultData.categoria"
+      },
+      "Identifier": "Emergencia inicial?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Msg emergencia inicial",
+        "Conditions": [
+          {
+            "NextAction": "Recepcionista IA",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "NENHUMA"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Msg emergencia inicial",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "$.Modules.ResultData.mensagemOrientacao"
+      },
+      "Identifier": "Msg emergencia inicial",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Marcar emergencia inicial",
+        "Errors": [
+          {
+            "NextAction": "Marcar emergencia inicial",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Se for uma emergência, ligue agora para o SAMU 192 ou vá ao pronto-socorro. If this is an emergency, call SAMU on 192 now or go to the nearest emergency room. Estou chamando nossa equipe. / I'm calling our team."
+      },
+      "Identifier": "Msg emergencia falha",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Marcar emergencia inicial",
+        "Errors": [
+          {
+            "NextAction": "Marcar emergencia inicial",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "emergencia": "true",
+          "motivoContato": "EMERGENCIA",
+          "resumoIA": "Primeira mensagem acionou a regra de seguranca clinica (checagem deterministica antes da IA).",
+          "categoriaSeguranca": "$.Modules.ResultData.categoria"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Marcar emergencia inicial",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Fila Prioritario",
+        "Errors": [
+          {
+            "NextAction": "Fila Prioritario",
+            "ErrorType": "NoMatchingError"
           }
         ]
       }
