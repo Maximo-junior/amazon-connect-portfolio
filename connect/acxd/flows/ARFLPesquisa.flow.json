@@ -35,7 +35,7 @@
       "messages": [
         {
           "messageId": "4d0b7a7e-12f1-49e9-904b-3795bba0f896",
-          "body": "Antes de encerrar: de 1 a 5, como você avalia este atendimento? (1 = muito ruim, 5 = excelente)",
+          "body": "Obrigado pelo contato! Antes de encerrar: de 1 a 5, como você avalia este atendimento? (1 = muito ruim, 5 = excelente)",
           "type": "text",
           "skipTranslation": false,
           "metadata": {
@@ -63,7 +63,7 @@
         "x": -640,
         "y": -873.6666666666667,
         "width": 240,
-        "height": 260,
+        "height": 278,
         "isMinimized": false
       }
     },
