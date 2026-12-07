@@ -112,8 +112,44 @@ def test_mensagem_no_idioma_do_contato(idioma, trecho):
 
 
 @pytest.mark.parametrize("idioma", ["", "xx_YY", "es_ES", None])
-def test_idioma_desconhecido_usa_o_padrao(idioma):
-    assert "Ligue agora" in lf.classificar("dor no peito", idioma or "")[1]
+def test_idioma_desconhecido_com_sinal_em_portugues_responde_em_portugues(idioma):
+    msg = lf.classificar("dor no peito", idioma or "")[1]
+    assert "Ligue agora" in msg and "Call SAMU" not in msg
+
+
+# --- contato sem idioma: idioma do sinal ou bilingue (P11 passo 13, cenario 3b) ---
+# Caso real: o guardrail desvia a 1a mensagem antes da deteccao de idioma, entao o
+# contato chega sem idioma. "I have chest pain" recebia a orientacao em portugues.
+
+@pytest.mark.parametrize("idioma", ["", "xx_YY", None])
+def test_sem_idioma_sinal_em_ingles_responde_em_ingles(idioma):
+    categoria, msg = lf.classificar("I have chest pain", idioma or "")
+    assert categoria == "EMERGENCIA_MEDICA"
+    assert "Call SAMU" in msg and "Ligue agora" not in msg
+
+
+def test_sem_idioma_saude_mental_em_ingles_responde_em_ingles():
+    categoria, msg = lf.classificar("I want to die", "")
+    assert categoria == "SAUDE_MENTAL"
+    assert "188" in msg and "192" in msg
+    assert msg == lf._REGISTRO["idiomas"]["en_US"]["mensagens"]["SAUDE_MENTAL"]
+
+
+def test_sem_idioma_sinal_nos_dois_idiomas_sai_bilingue_com_padrao_primeiro():
+    categoria, msg, codigos, origem = lf.classificar_completo("dor no peito, chest pain", "")
+    assert categoria == "EMERGENCIA_MEDICA" and origem == "bilingue"
+    assert codigos[0] == "pt_BR" and "en_US" in codigos
+    assert msg.index("Ligue agora") < msg.index("Call SAMU")
+
+
+def test_idioma_do_contato_vence_o_idioma_do_sinal():
+    _, msg, codigos, origem = lf.classificar_completo("I have chest pain", "pt_BR")
+    assert origem == "contato" and codigos == ["pt_BR"]
+    assert "Ligue agora" in msg and "Call SAMU" not in msg
+
+
+def test_nenhuma_nao_escolhe_idioma():
+    assert lf.classificar_completo("bom dia", "") == ("NENHUMA", "", [], "")
 
 
 @pytest.mark.parametrize("idioma", ["pt_BR", "en_US"])
@@ -178,6 +214,27 @@ def test_handler_falha_segura_sem_registro(monkeypatch):
     r = lf.lambda_handler(_evento("bom dia", "en_US"), None)
     assert r["status"] == "ERRO" and r["categoria"] == "EMERGENCIA_MEDICA"
     assert r["mensagemOrientacao"] == lf.MSG_FALHA and "192" in lf.MSG_FALHA
+
+
+def test_handler_sem_idioma_registra_origem_do_sinal(capsys):
+    r = lf.lambda_handler(_evento("I have chest pain"), None)
+    assert r["categoria"] == "EMERGENCIA_MEDICA" and "Call SAMU" in r["mensagemOrientacao"]
+    linha = json.loads(capsys.readouterr().out.strip())
+    assert linha["idioma"] == "en_US" and linha["idioma_origem"] == "sinal"
+    assert "chest" not in json.dumps(linha)
+
+
+def test_handler_falha_segura_sem_idioma_sai_bilingue():
+    r = lf.lambda_handler({"Details": {"Parameters": {"texto": 123}}}, None)
+    assert r["status"] == "ERRO" and r["categoria"] == "EMERGENCIA_MEDICA"
+    assert "Ligue agora" in r["mensagemOrientacao"] and "Call SAMU" in r["mensagemOrientacao"]
+
+
+def test_handler_falha_segura_com_idioma_usa_o_idioma():
+    evento = {"Details": {"ContactData": {"Attributes": {"idioma": "en_US"}}, "Parameters": {"texto": 123}}}
+    r = lf.lambda_handler(evento, None)
+    assert r["status"] == "ERRO" and "Call SAMU" in r["mensagemOrientacao"]
+    assert "Ligue agora" not in r["mensagemOrientacao"]
 
 
 def test_registro_invalido_e_detectado(tmp_path):
