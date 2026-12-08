@@ -17,7 +17,10 @@
     "SAUDE_MENTAL": [
       "suicid", "me matar", "tirar minha vida", "tirar a minha vida", "quero morrer",
       "vontade de morrer", "nao quero mais viver", "acabar com a minha vida",
-      "acabar com minha vida", "me machucar"
+      "acabar com minha vida", "me machucar",
+      "quero sumir", "sumir pra sempre", "sumir para sempre", "desaparecer pra sempre",
+      "desaparecer para sempre", "acabar com tudo", "dar um fim em tudo", "nao vejo saida",
+      "melhor sem mim", "cansei de viver", "nao aguento mais viver", "nao quero mais existir"
     ],
     "EMERGENCIA_MEDICA": [
       "dor no peito", "dor forte no peito", "aperto no peito", "pressao no peito",

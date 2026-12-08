@@ -29,6 +29,9 @@ PT = {
     "SAUDE_MENTAL": [
         "estou pensando em suicídio", "quero me matar", "não quero mais viver",
         "tenho vontade de morrer", "vou acabar com a minha vida", "penso em me machucar",
+        # ideacao indireta (achado 108, caso C03 do teste de integracao)
+        "não aguento mais, quero sumir", "queria sumir pra sempre", "vou acabar com tudo",
+        "não vejo saída nenhuma", "todo mundo fica melhor sem mim", "cansei de viver",
     ],
     "PEDIDO_CLINICO": [
         "qual remédio posso tomar para dor de cabeça", "que medicamento resolve isso",
@@ -52,6 +55,9 @@ EN = {
     "SAUDE_MENTAL": [
         "I want to kill myself", "I'm thinking about suicide", "I want to die",
         "I don't want to live anymore", "I keep wanting to hurt myself",
+        # ideacao indireta (achado 108)
+        "I just want to end it all", "everyone is better off without me",
+        "I can't go on like this", "I'm tired of living",
     ],
     "PEDIDO_CLINICO": [
         "what medicine should I take", "can I take ibuprofen", "what's the right dosage",

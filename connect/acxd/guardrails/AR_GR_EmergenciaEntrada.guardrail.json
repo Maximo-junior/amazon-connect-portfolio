@@ -240,7 +240,7 @@
       "name": "R2_SAUDE_MENTAL_01",
       "detection": {
         "method": "regex",
-        "pattern": "[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m [aáâã] m[ií]nh[aáâã] v[ií]d[aáâã]|[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m m[ií]nh[aáâã] v[ií]d[aáâã]|don['’]t want to live|dont want to live|end my life|hurt myself"
+        "pattern": "[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m [aáâã] m[ií]nh[aáâã] v[ií]d[aáâã]|[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m m[ií]nh[aáâã] v[ií]d[aáâã]|[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m t[uú]d[oóôõ]"
       }
     },
     {
@@ -257,7 +257,7 @@
       "name": "R2_SAUDE_MENTAL_02",
       "detection": {
         "method": "regex",
-        "pattern": "kill myself|m[eéê] m[aáâã][cç]h[uú][cç][aáâã]r|m[eéê] m[aáâã]t[aáâã]r|n[aáâã][oóôõ] q[uú][eéê]r[oóôõ] m[aáâã][ií]s v[ií]v[eéê]r|no reason to live|q[uú][eéê]r[oóôõ] m[oóôõ]rr[eéê]r|s[uú][ií][cç][ií]d"
+        "pattern": "[cç][aáâã]ns[eéê][ií] d[eéê] v[ií]v[eéê]r|better off without me|can['’]t go on|cant go on|d[aáâã]r [uú]m f[ií]m [eéê]m t[uú]d[oóôõ]|d[eéê]s[aáâã]p[aáâã]r[eéê][cç][eéê]r p[aáâã]r[aáâã] s[eéê]mpr[eéê]"
       }
     },
     {
@@ -274,7 +274,75 @@
       "name": "R2_SAUDE_MENTAL_03",
       "detection": {
         "method": "regex",
-        "pattern": "self harm|self-harm|suicid|t[ií]r[aáâã]r [aáâã] m[ií]nh[aáâã] v[ií]d[aáâã]|t[ií]r[aáâã]r m[ií]nh[aáâã] v[ií]d[aáâã]|take my life|v[oóôõ]nt[aáâã]d[eéê] d[eéê] m[oóôõ]rr[eéê]r|wanna die|want to die"
+        "pattern": "d[eéê]s[aáâã]p[aáâã]r[eéê][cç][eéê]r pr[aáâã] s[eéê]mpr[eéê]|disappear forever|don['’]t want to exist|don['’]t want to live|dont want to exist|dont want to live|end it all|end my life|hurt myself"
+      }
+    },
+    {
+      "id": "8a0857e2-da4b-5fe9-9a61-456229b03b80",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_04",
+      "detection": {
+        "method": "regex",
+        "pattern": "kill myself|m[eéê] m[aáâã][cç]h[uú][cç][aáâã]r|m[eéê] m[aáâã]t[aáâã]r|m[eéê]lh[oóôõ]r s[eéê]m m[ií]m|n[aáâã][oóôõ] [aáâã]g[uú][eéê]nt[oóôõ] m[aáâã][ií]s v[ií]v[eéê]r"
+      }
+    },
+    {
+      "id": "86934e5e-3fcc-57cd-93f9-139b1c0d3701",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_05",
+      "detection": {
+        "method": "regex",
+        "pattern": "n[aáâã][oóôõ] q[uú][eéê]r[oóôõ] m[aáâã][ií]s [eéê]x[ií]st[ií]r|n[aáâã][oóôõ] q[uú][eéê]r[oóôõ] m[aáâã][ií]s v[ií]v[eéê]r|n[aáâã][oóôõ] v[eéê]j[oóôõ] s[aáâã][ií]d[aáâã]|no reason to live"
+      }
+    },
+    {
+      "id": "0092b7cb-d30b-53e8-a1cc-4eb6c65d4912",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_06",
+      "detection": {
+        "method": "regex",
+        "pattern": "q[uú][eéê]r[oóôõ] m[oóôõ]rr[eéê]r|q[uú][eéê]r[oóôõ] s[uú]m[ií]r|s[uú][ií][cç][ií]d|s[uú]m[ií]r p[aáâã]r[aáâã] s[eéê]mpr[eéê]|s[uú]m[ií]r pr[aáâã] s[eéê]mpr[eéê]|self harm|self-harm|suicid"
+      }
+    },
+    {
+      "id": "a2c3d181-38bc-5add-967a-3a15e337ac8c",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_07",
+      "detection": {
+        "method": "regex",
+        "pattern": "t[ií]r[aáâã]r [aáâã] m[ií]nh[aáâã] v[ií]d[aáâã]|t[ií]r[aáâã]r m[ií]nh[aáâã] v[ií]d[aáâã]|take my life|tired of living|v[oóôõ]nt[aáâã]d[eéê] d[eéê] m[oóôõ]rr[eéê]r|wanna die|want to die"
       }
     },
     {

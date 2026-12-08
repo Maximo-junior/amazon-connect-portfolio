@@ -17,7 +17,9 @@
     "SAUDE_MENTAL": [
       "suicid", "kill myself", "end my life", "take my life", "want to die",
       "wanna die", "dont want to live", "don't want to live", "no reason to live",
-      "hurt myself", "self harm", "self-harm"
+      "hurt myself", "self harm", "self-harm",
+      "end it all", "better off without me", "disappear forever", "can't go on",
+      "cant go on", "tired of living", "don't want to exist", "dont want to exist"
     ],
     "EMERGENCIA_MEDICA": [
       "chest pain", "pain in my chest", "chest tightness", "tight chest",
