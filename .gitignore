@@ -30,3 +30,17 @@ venv/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+*.auto.tfvars
+
+# Python e pacotes gerados
+__pycache__/
+.pytest_cache/
+infra/envs/dev/build/

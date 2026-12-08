@@ -1,0 +1,17 @@
+flowchart LR
+    P([Paciente no chat de teste]) --> F[AR_CF_Inbound_RecepcaoDigitalIA<br/>Version 5]
+    F --> ID[Detectar idioma<br/>Identificar paciente]
+    F --> EM{Emergência na<br/>mensagem inicial?}
+    EM -- sim --> OR[Orientação fixa<br/>SAMU 192 / CVV 188]
+    EM -- não --> ACX[Recepcionista IA<br/>agentic CX designer]
+    ACX --> GR[Guardrail de entrada<br/>AR_GR_EmergenciaEntrada]
+    GR -- sinal de alerta --> SEG[ARFLSeguranca<br/>AR_LF_Emergencia_Verificar]
+    ACX --> TOOLS[Ferramentas: preparo,<br/>identificação, recontato]
+    TOOLS --> DDB[(DynamoDB)]
+    ACX -- erro --> FB[Mensagem bilíngue<br/>IA indisponível]
+    OR --> Q[Filas Ares_Fila_*]
+    SEG --> Q
+    ACX -- escalation --> Q
+    FB --> Q
+    Q --> A[ana.ribeiro<br/>ficha AR_VW_Ficha_RecepcaoIA<br/>assistente AR_AIA_ApoioAtendente]
+    A --> PES[Pesquisa CSAT e NPS]

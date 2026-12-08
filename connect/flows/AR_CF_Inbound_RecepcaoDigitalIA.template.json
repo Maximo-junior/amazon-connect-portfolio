@@ -1,0 +1,1148 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "Logs ligados",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 108.8,
+      "y": -299.2
+    },
+    "ActionMetadata": {
+      "Apoio ao atendente": {
+        "position": {
+          "x": 2138.4,
+          "y": -128
+        },
+        "isFriendlyName": true,
+        "children": [
+          "Apoio ao atendente-Tam4kxurah"
+        ],
+        "parameters": {
+          "OrchestrationAIAgentConfiguration": {
+            "AgentAssistanceAgentVersionArn": {
+              "useAIAgentDropdown": true,
+              "aiAgentName": "AR_AIA_ApoioAtendente"
+            }
+          }
+        },
+        "fragments": {
+          "SetContactData": "Apoio ao atendente-Tam4kxurah"
+        },
+        "useAIAgentDropdown": true,
+        "aiAgentName": "AR_AIA_ApoioAtendente"
+      },
+      "Apoio ao atendente-Tam4kxurah": {
+        "position": {
+          "x": 2138.4,
+          "y": -128
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Logs ligados": {
+        "position": {
+          "x": 27.2,
+          "y": 6.4
+        },
+        "isFriendlyName": true
+      },
+      "Detectar idioma": {
+        "position": {
+          "x": 250.4,
+          "y": -13.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "AR_MOD_DetectarIdioma",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "AR_MOD_DetectarIdioma"
+      },
+      "Emergencia?": {
+        "position": {
+          "x": 1408.8,
+          "y": -95.2
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "a0770f21-0096-4ed8-84fa-1285ad5ce812",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "true"
+          }
+        ]
+      },
+      "Fila Prioritario": {
+        "position": {
+          "x": 1629.6,
+          "y": -234.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Ares_Fila_Atendimento_Prioritario"
+          }
+        },
+        "queue": {
+          "text": "Ares_Fila_Atendimento_Prioritario"
+        }
+      },
+      "Fila Financeiro": {
+        "position": {
+          "x": 1896,
+          "y": 3.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Ares_Fila_Financeiro_Convenios"
+          }
+        },
+        "queue": {
+          "text": "Ares_Fila_Financeiro_Convenios"
+        }
+      },
+      "Motivo?": {
+        "position": {
+          "x": 1644.8,
+          "y": -46.4
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "bd2b13f1-a963-4e6c-9fd2-db4b2ac0b88b",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "RESULTADOS"
+          },
+          {
+            "id": "7da318fd-c573-4c6f-a493-bd2a744851c6",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FINANCEIRO"
+          }
+        ]
+      },
+      "Fila Resultados": {
+        "position": {
+          "x": 1910.4,
+          "y": -313.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Ares_Fila_Resultados_Exames"
+          }
+        },
+        "queue": {
+          "text": "Ares_Fila_Resultados_Exames"
+        }
+      },
+      "Gravar retorno da IA": {
+        "position": {
+          "x": 1178.4,
+          "y": -85.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "motivoContato": {
+              "useDynamic": true
+            },
+            "resumoIA": {
+              "useDynamic": true
+            },
+            "emergencia": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "motivoContato",
+          "resumoIA",
+          "emergencia"
+        ]
+      },
+      "Msg IA indisponivel": {
+        "position": {
+          "x": 1175.2,
+          "y": 96.8
+        },
+        "isFriendlyName": true
+      },
+      "Msg inatividade": {
+        "position": {
+          "x": 1167.2,
+          "y": 280.8
+        },
+        "isFriendlyName": true
+      },
+      "9ca9a16b-5a22-442c-8434-b7bfed3717db": {
+        "position": {
+          "x": 3340,
+          "y": -104.8
+        }
+      },
+      "Fila Agendamento": {
+        "position": {
+          "x": 1915.2,
+          "y": 279.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Ares_Fila_Agendamento"
+          }
+        },
+        "queue": {
+          "text": "Ares_Fila_Agendamento"
+        }
+      },
+      "8352e136-27b0-48b5-a4c0-e7daa9b5be73": {
+        "position": {
+          "x": 1391.2,
+          "y": -284.8
+        }
+      },
+      "Msg falha transferencia": {
+        "position": {
+          "x": 2613.6,
+          "y": -34.4
+        },
+        "isFriendlyName": true
+      },
+      "Identificar paciente": {
+        "position": {
+          "x": 483.2,
+          "y": -16.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "AR_MOD_IdentificarPaciente",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "AR_MOD_IdentificarPaciente"
+      },
+      "Copiar nome e canal": {
+        "position": {
+          "x": 706.4,
+          "y": -16
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "primeiroNome": {
+              "useDynamic": true
+            },
+            "canal": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "primeiroNome",
+          "canal"
+        ]
+      },
+      "Idioma da sessao en-US": {
+        "position": {
+          "x": 780,
+          "y": -294.4
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Idioma da sessao?": {
+        "position": {
+          "x": 316,
+          "y": -320
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "461e3f9e-24d0-408e-ac9c-c5908626e5a2",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "en_US"
+          }
+        ]
+      },
+      "Idioma da sessao pt-BR": {
+        "position": {
+          "x": 520,
+          "y": -420
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Recepcionista IA": {
+        "position": {
+          "x": 938.4,
+          "y": -76
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "AgentConfiguration": {
+            "WorkspaceId": {
+              "displayName": "ares-saude-v2-acxd",
+              "useDropdown": "true"
+            },
+            "ContextVariables": {
+              "idioma": {
+                "displayName": "idioma",
+                "useDynamic": true
+              },
+              "pacienteId": {
+                "displayName": "pacienteId",
+                "useDynamic": true
+              },
+              "primeiroNome": {
+                "displayName": "primeiroNome",
+                "useDynamic": true
+              },
+              "canal": {
+                "displayName": "canal",
+                "useDynamic": true
+              }
+            },
+            "ApplicationId": {
+              "displayName": "AR_ACX_Recepcao"
+            },
+            "Alias": {
+              "displayName": "Production"
+            }
+          },
+          "IdleChatTimeoutSeconds": {
+            "unit": 60
+          }
+        }
+      },
+      "Verificar emergencia inicial": {
+        "position": {
+          "x": 760,
+          "y": -560
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "AR_MOD_VerificarEmergencia",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "AR_MOD_VerificarEmergencia"
+      },
+      "Emergencia inicial?": {
+        "position": {
+          "x": 1000,
+          "y": -560
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "4031ff36-c948-4fe3-8fb6-9029756e1161",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "NENHUMA"
+          }
+        ]
+      },
+      "Msg emergencia inicial": {
+        "position": {
+          "x": 1240,
+          "y": -640
+        },
+        "isFriendlyName": true
+      },
+      "Msg emergencia falha": {
+        "position": {
+          "x": 1000,
+          "y": -760
+        },
+        "isFriendlyName": true
+      },
+      "Marcar emergencia inicial": {
+        "position": {
+          "x": 1480,
+          "y": -560
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "categoriaSeguranca": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "categoriaSeguranca"
+        ]
+      },
+      "Evento ficha atendente": {
+        "position": {
+          "x": 2140,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Evento fila chat": {
+        "position": {
+          "x": 2380,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Evento pesquisa": {
+        "position": {
+          "x": 2620,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Tags do contato": {
+        "position": {
+          "x": 2860,
+          "y": 200
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Tags": {
+            "Emergencia": {
+              "useDynamic": true
+            },
+            "Motivo": {
+              "useDynamic": true
+            }
+          }
+        }
+      },
+      "Horario de atendimento": {
+        "position": {
+          "x": 3100,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Msg fora do horario": {
+        "position": {
+          "x": 3340,
+          "y": 360
+        },
+        "isFriendlyName": true
+      }
+    },
+    "Annotations": [],
+    "name": "AR_CF_Inbound_RecepcaoDigitalIA",
+    "description": "Recepcao digital com IA (chat web e WhatsApp). Detecta o idioma e identifica o paciente, entrega a conversa a Recepcionista (AR_ACX_Recepcao) e, se ela pedir atendente, encaminha para a fila: Prioritario em emergencia, senao pela fila do motivo. Substitui Ares_Fluxo_Recepcao_Digital-_v2.",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "WisdomAssistantArn": "arn:aws:wisdom:us-east-1:<ACCOUNT_ID>:assistant/<CONNECT_AI_DOMAIN_ID>",
+        "OrchestrationAIAgentConfiguration": {
+          "AgentAssistanceAgentVersionArn": "arn:aws:wisdom:us-east-1:<ACCOUNT_ID>:ai-agent/<CONNECT_AI_DOMAIN_ID>/<AI_AGENT_ID_APOIO_ATENDENTE>:1"
+        }
+      },
+      "Identifier": "Apoio ao atendente",
+      "Type": "CreateWisdomSession",
+      "Transitions": {
+        "NextAction": "Apoio ao atendente-Tam4kxurah",
+        "Errors": [
+          {
+            "NextAction": "Evento ficha atendente",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomSessionArn": "$.Wisdom.SessionArn"
+      },
+      "Identifier": "Apoio ao atendente-Tam4kxurah",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Evento ficha atendente",
+        "Errors": [
+          {
+            "NextAction": "Evento ficha atendente",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "Logs ligados",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "Detectar idioma"
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "<MOD_DETECTAR_IDIOMA_ID>:$LATEST",
+        "Input": {
+          "texto": "$.Media.InitialMessage"
+        }
+      },
+      "Identifier": "Detectar idioma",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Identificar paciente",
+        "Errors": [
+          {
+            "NextAction": "Identificar paciente",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Identificar paciente",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.emergencia"
+      },
+      "Identifier": "Emergencia?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Motivo?",
+        "Conditions": [
+          {
+            "NextAction": "Fila Prioritario",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "true"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Motivo?",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/queue/<QUEUE_ID_PRIORITARIO>"
+      },
+      "Identifier": "Fila Prioritario",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "Apoio ao atendente",
+        "Errors": [
+          {
+            "NextAction": "Fila Agendamento",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/queue/<QUEUE_ID_FINANCEIRO>"
+      },
+      "Identifier": "Fila Financeiro",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "Apoio ao atendente",
+        "Errors": [
+          {
+            "NextAction": "Fila Agendamento",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.motivoContato"
+      },
+      "Identifier": "Motivo?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Fila Agendamento",
+        "Conditions": [
+          {
+            "NextAction": "Fila Resultados",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "RESULTADOS"
+              ]
+            }
+          },
+          {
+            "NextAction": "Fila Financeiro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FINANCEIRO"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Fila Agendamento",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/queue/<QUEUE_ID_RESULTADOS>"
+      },
+      "Identifier": "Fila Resultados",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "Apoio ao atendente",
+        "Errors": [
+          {
+            "NextAction": "Fila Agendamento",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivoContato": "$.AgenticCX.ContextVariables.motivoContato",
+          "resumoIA": "$.AgenticCX.ContextVariables.resumoIA",
+          "emergencia": "$.AgenticCX.ContextVariables.emergencia"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Gravar retorno da IA",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Emergencia?",
+        "Errors": [
+          {
+            "NextAction": "Emergencia?",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Nosso assistente esta indisponivel no momento. Vou te passar para um atendente. / Our assistant is unavailable right now. Connecting you to an agent."
+      },
+      "Identifier": "Msg IA indisponivel",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Fila Agendamento",
+        "Errors": [
+          {
+            "NextAction": "Fila Agendamento",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Encerramos a conversa por falta de resposta. Se precisar, e so escrever de novo. / We closed this chat due to inactivity. Just write again if you need us."
+      },
+      "Identifier": "Msg inatividade",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+        "Errors": [
+          {
+            "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "Msg falha transferencia",
+        "Errors": [
+          {
+            "NextAction": "Msg falha transferencia",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "Msg falha transferencia",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/queue/<QUEUE_ID_AGENDAMENTO>"
+      },
+      "Identifier": "Fila Agendamento",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "Apoio ao atendente",
+        "Errors": [
+          {
+            "NextAction": "Msg falha transferencia",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Não conseguimos te transferir agora. Se for uma emergencia, ligue ja para o SAMU 192 ou va ao pronto-socorro mais proximo. Tente de novo em alguns minutos. / We could not transfer you now. If this is an emergency, call 192 or go to the nearest emergency room. Please try again in a few minutes."
+      },
+      "Identifier": "Msg falha transferencia",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+        "Errors": [
+          {
+            "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "<MOD_IDENTIFICAR_PACIENTE_ID>:$LATEST"
+      },
+      "Identifier": "Identificar paciente",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Copiar nome e canal",
+        "Errors": [
+          {
+            "NextAction": "Copiar nome e canal",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Copiar nome e canal",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "primeiroNome": "$.Modules.ResultData.primeiroNome",
+          "canal": "$.SegmentAttributes['connect:Subtype']"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Copiar nome e canal",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Idioma da sessao?",
+        "Errors": [
+          {
+            "NextAction": "Idioma da sessao?",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "TargetContact": "Current",
+        "LanguageCode": "en-US"
+      },
+      "Identifier": "Idioma da sessao en-US",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Verificar emergencia inicial",
+        "Errors": [
+          {
+            "NextAction": "Verificar emergencia inicial",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.idioma"
+      },
+      "Identifier": "Idioma da sessao?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Idioma da sessao pt-BR",
+        "Conditions": [
+          {
+            "NextAction": "Idioma da sessao en-US",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "en_US"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Idioma da sessao pt-BR",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "TargetContact": "Current",
+        "LanguageCode": "pt-BR"
+      },
+      "Identifier": "Idioma da sessao pt-BR",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Verificar emergencia inicial",
+        "Errors": [
+          {
+            "NextAction": "Verificar emergencia inicial",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "Recepcionista IA",
+      "Type": "ConnectParticipantWithAgenticCX",
+      "Parameters": {
+        "AgentConfiguration": {
+          "WorkspaceId": "<ACXD_WORKSPACE_ID>",
+          "ContextVariables": {
+            "idioma": "$.Attributes.idioma",
+            "pacienteId": "$.Attributes.pacienteId",
+            "primeiroNome": "$.Attributes.primeiroNome",
+            "canal": "$.Attributes.canal"
+          },
+          "ApplicationId": "<ACXD_APPLICATION_ID>",
+          "Alias": "<ACXD_ALIAS_ID_PRODUCTION>"
+        },
+        "SpeechRecognitionConfiguration": {
+          "SpeechRecognitionEngine": "AMAZON_AGENTIC_VOICE"
+        },
+        "AudioFillerConfiguration": {
+          "Enabled": false
+        },
+        "IdleChatTimeoutSeconds": 900
+      },
+      "Transitions": {
+        "NextAction": "Msg IA indisponivel",
+        "Errors": [
+          {
+            "NextAction": "Msg IA indisponivel",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Msg inatividade",
+            "ErrorType": "InputTimeLimitExceeded"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "Gravar retorno da IA",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/flow-module/<MOD_VERIFICAR_EMERGENCIA_ID>:$LATEST",
+        "Input": {
+          "texto": "$.Media.InitialMessage"
+        }
+      },
+      "Identifier": "Verificar emergencia inicial",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Emergencia inicial?",
+        "Errors": [
+          {
+            "NextAction": "Emergencia inicial?",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Msg emergencia falha",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Modules.ResultData.categoria"
+      },
+      "Identifier": "Emergencia inicial?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Msg emergencia inicial",
+        "Conditions": [
+          {
+            "NextAction": "Recepcionista IA",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "NENHUMA"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Msg emergencia inicial",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "$.Modules.ResultData.mensagemOrientacao"
+      },
+      "Identifier": "Msg emergencia inicial",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Marcar emergencia inicial",
+        "Errors": [
+          {
+            "NextAction": "Marcar emergencia inicial",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Se for uma emergência, ligue agora para o SAMU 192 ou vá ao pronto-socorro. If this is an emergency, call SAMU on 192 now or go to the nearest emergency room. Estou chamando nossa equipe. / I'm calling our team."
+      },
+      "Identifier": "Msg emergencia falha",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Marcar emergencia inicial",
+        "Errors": [
+          {
+            "NextAction": "Marcar emergencia inicial",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "emergencia": "true",
+          "motivoContato": "EMERGENCIA",
+          "resumoIA": "Primeira mensagem acionou a regra de seguranca clinica (checagem deterministica antes da IA).",
+          "categoriaSeguranca": "$.Modules.ResultData.categoria"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Marcar emergencia inicial",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Fila Prioritario",
+        "Errors": [
+          {
+            "NextAction": "Fila Prioritario",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "DefaultAgentUI": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_GUIA_RECEPCAO_IA>"
+        }
+      },
+      "Identifier": "Evento ficha atendente",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "Evento fila chat",
+        "Errors": [
+          {
+            "NextAction": "Evento fila chat",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerQueue": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_QUEUE_CHAT>"
+        }
+      },
+      "Identifier": "Evento fila chat",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "Evento pesquisa",
+        "Errors": [
+          {
+            "NextAction": "Evento pesquisa",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerRemaining": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_DISCONNECT_PESQUISA>"
+        }
+      },
+      "Identifier": "Evento pesquisa",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "Tags do contato",
+        "Errors": [
+          {
+            "NextAction": "Tags do contato",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Tags": {
+          "Project": "Ares",
+          "Env": "dev",
+          "Projeto": "P11",
+          "Emergencia": "$.Attributes.emergencia",
+          "Motivo": "$.Attributes.motivoContato"
+        }
+      },
+      "Identifier": "Tags do contato",
+      "Type": "TagContact",
+      "Transitions": {
+        "NextAction": "Horario de atendimento",
+        "Errors": [
+          {
+            "NextAction": "Horario de atendimento",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "Horario de atendimento",
+      "Type": "CheckHoursOfOperation",
+      "Transitions": {
+        "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+        "Conditions": [
+          {
+            "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "True"
+              ]
+            }
+          },
+          {
+            "NextAction": "Msg fora do horario",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "False"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "No momento nosso atendimento humano está fechado. Funcionamos de segunda a sexta, das 7h às 19h. Você pode voltar nesse horário. Em caso de emergência, ligue para o SAMU 192 ou procure o pronto-socorro mais próximo."
+      },
+      "Identifier": "Msg fora do horario",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+        "Errors": [
+          {
+            "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

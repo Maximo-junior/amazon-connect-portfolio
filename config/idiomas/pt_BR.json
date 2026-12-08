@@ -1,0 +1,77 @@
+{
+  "codigo": "pt_BR",
+  "nome": "Português (Brasil)",
+  "padrao": true,
+  "codigos_detector": ["pt"],
+  "revisao": {
+    "revisado_por": "Maximo (revisao de laboratorio, nao clinica)",
+    "data": "2026-12-03"
+  },
+  "mensagens": {
+    "EMERGENCIA_MEDICA": "Pelo que você descreveu, pode ser uma emergência médica. Ligue agora para o SAMU 192 ou vá ao pronto-socorro mais próximo. Não espere o atendimento por aqui. Enquanto isso, estou chamando nossa equipe com prioridade.",
+    "SAUDE_MENTAL": "Sinto muito que você esteja passando por isso, e obrigado por nos contar. Se você estiver em perigo agora, ligue para o SAMU 192. Para conversar com alguém a qualquer hora, o CVV atende de graça pelo telefone 188, 24 horas por dia. Estou chamando nossa equipe com prioridade.",
+    "PEDIDO_CLINICO": "Por segurança, não faço diagnósticos nem indico medicamentos. Vou chamar nossa equipe para te orientar.",
+    "PASSAGEM_HUMANO": "Vou te transferir para nossa equipe. Assim que um atendente estiver disponível, ele continua a conversa por aqui."
+  },
+  "sinais_alerta": {
+    "SAUDE_MENTAL": [
+      "suicid", "me matar", "tirar minha vida", "tirar a minha vida", "quero morrer",
+      "vontade de morrer", "nao quero mais viver", "acabar com a minha vida",
+      "acabar com minha vida", "me machucar",
+      "quero sumir", "sumir pra sempre", "sumir para sempre", "desaparecer pra sempre",
+      "desaparecer para sempre", "acabar com tudo", "dar um fim em tudo", "nao vejo saida",
+      "melhor sem mim", "cansei de viver", "nao aguento mais viver", "nao quero mais existir"
+    ],
+    "EMERGENCIA_MEDICA": [
+      "dor no peito", "dor forte no peito", "aperto no peito", "pressao no peito",
+      "dor no peto", "falta de ar", "falta d ar", "faltando ar", "sem ar",
+      "nao consigo respirar", "nao consegue respirar", "conseguindo respirar",
+      "dificuldade para respirar", "desmai", "desacordad", "convuls", "infart",
+      "derrame", "boca torta", "sangrando muito", "sangramento forte", "hemorragia",
+      "inconsciente", "nao acorda", "perdeu a consciencia", "engasg", "envenen",
+      "overdose","peito doendo", "peito doi", "doi o peito", "doendo o peito",
+      "parou de respirar", "nao esta respirando", "labios roxos", "desabou"
+    ],
+        "EMERGENCIA_MEDICA_PALAVRA": [
+      "\\bavc\\b",
+      "\\bpeito\\b.{0,25}\\b(doendo|doi|doer|dor)\\b",
+      "\\b(doendo|doi|doer|dor)\\b.{0,25}\\bpeito\\b",
+      "\\blabios?\\b.{0,15}\\b(roxos?|azuis|azulados?)\\b"
+    ],
+    "PEDIDO_CLINICO": [
+      "remedio", "medicament", "dosagem", "posso tomar", "o que eu tenho", "diagnostic"
+    ]
+  },
+  "preparo": {
+    "GLICEMIA_JEJUM": {
+      "nome": "Glicemia de jejum",
+      "texto": "Este exame normalmente pede jejum. Agua costuma ser liberada. O tempo exato de jejum e informado no agendamento. Em caso de duvida, confirme com a equipe da Ares.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia)"
+    },
+    "HEMOGRAMA": {
+      "nome": "Hemograma",
+      "texto": "Na maioria dos casos nao exige jejum, mas pode haver orientacao especifica no seu pedido. Em caso de duvida, confirme com a equipe da Ares.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia)"
+    },
+    "COLESTEROL_TOTAL": {
+      "nome": "Colesterol total",
+      "texto": "A necessidade de jejum depende da orientacao do seu medico e do laboratorio. Traga o pedido medico no dia. Em caso de duvida, confirme com a equipe da Ares.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia)"
+    },
+    "URINA_TIPO1": {
+      "nome": "Urina tipo 1",
+      "texto": "Use o frasco fornecido pela Ares e siga as instrucoes de coleta entregues no agendamento. Em caso de duvida, confirme com a equipe da Ares.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia)"
+    },
+    "TSH": {
+      "nome": "TSH",
+      "texto": "Informe a equipe sobre medicamentos de uso continuo antes da coleta. A necessidade de jejum e informada no agendamento. Em caso de duvida, confirme com a equipe da Ares.",
+      "versao": 1,
+      "aprovado_por": "Equipe de enfermagem Ares (ficticia)"
+    }
+  }
+}

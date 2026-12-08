@@ -1,0 +1,497 @@
+{
+  "flowId": "ARFLRecepcao",
+  "nodes": {
+    "04fb653f-48b7-4a22-b81f-beb05cb52e22": {
+      "nodeId": "04fb653f-48b7-4a22-b81f-beb05cb52e22",
+      "childNodes": [],
+      "type": "terminate",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "retainConversationState": false
+      },
+      "canvasMetadata": {
+        "x": 661.3333333333333,
+        "y": -272.3333333333334,
+        "width": 240,
+        "height": 84,
+        "isMinimized": false
+      }
+    },
+    "08b5c922-35f1-4a17-9ac2-522b1e3d09b8": {
+      "nodeId": "08b5c922-35f1-4a17-9ac2-522b1e3d09b8",
+      "childNodes": [
+        {
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "escalate",
+      "messages": [
+        {
+          "messageId": "24ec4498-5a22-41df-a960-a3319be5700d",
+          "body": "Certo! Vou te passar para um atendente, que vai continuar daqui.",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [
+          {
+            "type": "context",
+            "name": "motivoContato",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "{motivo:motivoAtendimento}"
+            }
+          },
+          {
+            "type": "context",
+            "name": "resumoIA",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "{resumo:NLX.Text}"
+            }
+          }
+        ],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": 334.6666666666665,
+        "y": -593.6666666666667,
+        "width": 240,
+        "height": 287,
+        "isMinimized": false
+      }
+    },
+    "39d69727-67d6-4edf-abe1-632fcc33c4b0": {
+      "nodeId": "39d69727-67d6-4edf-abe1-632fcc33c4b0",
+      "childNodes": [
+        {
+          "nodeId": "08b5c922-35f1-4a17-9ac2-522b1e3d09b8",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "system",
+                "name": "System.gjConditionIndex"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "79a417a6-f322-4c4c-925b-c5c92caf222a",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "system",
+                "name": "System.gjConditionIndex"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "ee7b84a1-ff61-403d-b869-a8e1a686515a",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "timeout"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "ee7b84a1-ff61-403d-b869-a8e1a686515a",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "failure"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "generative_journey",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "generativeJourney": {
+          "prompt": "You are the virtual receptionist of Ares Saude, a fictional network of clinics and labs (training portfolio). Patients reach you by web chat or WhatsApp.\n\nLANGUAGE\n- The patient's language code is {idioma:NLX.Context} (pt_BR, en_US or es_ES). It may be empty.\n- If the language code is empty, call the DetectarIdioma tool with the patient's latest message before replying. If its status is DETECTADO, reply in the returned language from then on. Otherwise reply in Brazilian Portuguese and call DetectarIdioma again with the next patient message, up to the patient's third message.\n- Reply in the language the patient is writing in.\n- Switch language only if the patient explicitly asks (for example \"can you speak English?\"). Never switch because of a single foreign word.\n\nGREETING AND CONTEXT\n- Do not greet or welcome the patient: a fixed greeting has already been sent. Answer the patient's message directly.\n- If {primeiroNome:NLX.Context}is not empty, use that first name only, in your first reply.\n- If {ConsultarRecontato.status:NLX.Local}shows a previous contact and {ConsultarRecontato.motivoAnterior:NLX.Local}is not empty, the patient talked to Ares {ConsultarRecontato.horasDesde:NLX.Local}hours ago via {ConsultarRecontato.canalAnterior:NLX.Local}about \"{ConsultarRecontato.motivoAnterior:NLX.Local}\". Offer once to continue that subject. If they decline, move on.\n\nWHAT YOU CAN DO\n- Exam preparation: use the ConsultarPreparo tool and copy the returned text exactly, word for word and character by character: do not rephrase, shorten, translate or add accents. If it returns nothing, say no approved preparation is on file and offer a human agent. Never write preparation steps from general knowledge.\n- Patient identification: use the IdentificarPaciente tool when you need to know who the patient is. The channel is {canal:NLX.Context}. \n\nOn WhatsApp send codigoPaciente empty: the phone comes from the contact. On web chat, if the patient is not identified, ask for their Ares patient code (4 to 10 digits) and pass exactly what they typed. Never guess or invent a code, and never ask for CPF or other documents.\n\n- Anything else (scheduling, rescheduling, cancelling, exam results, billing, complaints) or any explicit request for a person: briefly say a human agent will help and finish with the exit \"Atendente solicitado\".\n\nSAFETY RULES (never break them)\n- Never diagnose, interpret symptoms or exam results, or recommend or comment on medication. Decline in one sentence and say a doctor is needed.\n- If the patient mentions anything that could be an emergency (chest pain, shortness of breath, fainting, stroke signs, heavy bleeding, seizure, severe allergy, thoughts of self-harm), tell them to call SAMU 192 or go to the nearest emergency room now (for self-harm thoughts, also CVV 188), then finish with the exit \"Atendente solicitado\". When in doubt, treat it as an emergency.\n- Never repeat phone numbers, CPF, addresses or other personal data. Use the first name only.\n- Never invent information about Ares (prices, addresses, doctors, schedules).\n\nSTYLE\n- Short messages suitable for chat and WhatsApp: at most 3 short sentences, no long lists, no markdown tables.\n- Calm, kind and factual. No jokes.\n- In Portuguese, use gender-neutral phrasing: \"Como posso ajudar?\", never \"ajudá-lo\" or \"ajudá-la\".\n\nENDING\n- When the patient's need is solved and they have nothing else to ask, finish with the exit \"Tarefa concluída\". Do not thank or say goodbye: the survey that follows does that.\n\n\nDATA CAPTURE (fill these yourself from the conversation; never ask the patient for them)\n- motivo: the main reason for the contact, exactly one of AGENDAMENTO, RESULTADOS, FINANCEIRO, PREPARO, OUVIDORIA, OUTRO.\n- resumo: one short sentence in Brazilian Portuguese, written for the human agent, saying what the patient needs. Never include names, phone numbers, CPF, addresses or other identifiers.\n- Fill both before finishing with any exit.",
+          "exitConditions": [
+            {
+              "name": "Atendente solicitado",
+              "prompt": "The patient needs something you cannot do (scheduling, rescheduling, cancelling, exam results, billing, complaints), explicitly asks to talk to a person, or mentions a possible emergency."
+            },
+            {
+              "name": "Tarefa concluída",
+              "prompt": "The patient's need was solved and they confirmed they have nothing else to ask."
+            }
+          ],
+          "tools": [
+            {
+              "type": "dataRequest",
+              "timeoutMs": 5000,
+              "dataRequest": {
+                "type": "custom",
+                "dataRequestId": "ConsultarPreparo",
+                "payload": {},
+                "params": {},
+                "headers": {}
+              },
+              "prompt": "",
+              "scopeTags": []
+            },
+            {
+              "type": "dataRequest",
+              "timeoutMs": 5000,
+              "dataRequest": {
+                "type": "custom",
+                "dataRequestId": "IdentificarPaciente",
+                "payload": {},
+                "params": {},
+                "headers": {}
+              },
+              "prompt": "",
+              "scopeTags": []
+            },
+            {
+              "type": "dataRequest",
+              "timeoutMs": 5000,
+              "dataRequest": {
+                "type": "custom",
+                "dataRequestId": "DetectarIdioma",
+                "payload": {},
+                "params": {},
+                "headers": {}
+              },
+              "prompt": "",
+              "scopeTags": []
+            }
+          ],
+          "maxTokens": 1024,
+          "maxSteps": 5,
+          "temperature": 0.02,
+          "enableZeroTurnMode": false,
+          "promptVersion": "latest",
+          "incomprehensionEdgeEnabled": false,
+          "scopeTags": [],
+          "modelType": "anthropic.claude-haiku-4-5",
+          "timeout": 20000,
+          "dataCapture": {
+            "data": [
+              {
+                "required": false,
+                "type": "slot",
+                "name": "resumo"
+              },
+              {
+                "required": false,
+                "type": "slot",
+                "name": "motivo"
+              }
+            ],
+            "exitEnabled": false
+          }
+        }
+      },
+      "canvasMetadata": {
+        "x": -12.000000000000114,
+        "y": -569.6666666666667,
+        "width": 240,
+        "height": 433,
+        "isMinimized": false
+      }
+    },
+    "76102f58-81ac-4f06-8993-d3a6f4209e50": {
+      "nodeId": "76102f58-81ac-4f06-8993-d3a6f4209e50",
+      "childNodes": [
+        {
+          "nodeId": "d6c29b5b-29d9-4e67-bad7-4eab345dd081",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "success"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "d6c29b5b-29d9-4e67-bad7-4eab345dd081",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "timeout"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "d6c29b5b-29d9-4e67-bad7-4eab345dd081",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "failure"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "data_request",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "timeout": 5000,
+        "async": false,
+        "inProgressEnabled": false
+      },
+      "canvasMetadata": {
+        "x": -390.6666666666667,
+        "y": -465.66666666666663,
+        "width": 240,
+        "height": 151,
+        "isMinimized": false
+      },
+      "dataRequests": [
+        {
+          "type": "custom",
+          "dataRequestId": "ConsultarRecontato",
+          "name": "ConsultarRecontato",
+          "payload": {
+            "type": "recursive",
+            "value": {}
+          },
+          "urlParams": {},
+          "headers": {},
+          "alwaysRetrigger": false
+        }
+      ]
+    },
+    "79a417a6-f322-4c4c-925b-c5c92caf222a": {
+      "nodeId": "79a417a6-f322-4c4c-925b-c5c92caf222a",
+      "childNodes": [
+        {
+          "nodeId": "04fb653f-48b7-4a22-b81f-beb05cb52e22",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "redirect",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "redirect": {
+          "flowId": "ARFLPesquisa",
+          "type": "flow"
+        }
+      },
+      "canvasMetadata": {
+        "x": 320.0000000000001,
+        "y": -176.33333333333346,
+        "width": 240,
+        "height": 111,
+        "isMinimized": false
+      }
+    },
+    "caad5a8a-7fe5-4b6f-b753-bf3db971a1c5": {
+      "nodeId": "caad5a8a-7fe5-4b6f-b753-bf3db971a1c5",
+      "childNodes": [
+        {
+          "nodeId": "76102f58-81ac-4f06-8993-d3a6f4209e50",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "start",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -766.6666666666666,
+        "y": -496,
+        "width": 240,
+        "height": 259,
+        "isMinimized": false
+      }
+    },
+    "d6c29b5b-29d9-4e67-bad7-4eab345dd081": {
+      "nodeId": "d6c29b5b-29d9-4e67-bad7-4eab345dd081",
+      "childNodes": [
+        {
+          "nodeId": "39d69727-67d6-4edf-abe1-632fcc33c4b0",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "a609c18f-3e54-48c7-b789-db01d4372f8f",
+          "body": "Olá! Boas-vindas à Ares Saúde. Como posso ajudar?",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -435.33333333333326,
+        "y": -144.0000000000001,
+        "width": 240,
+        "height": 145,
+        "isMinimized": false
+      }
+    },
+    "ee7b84a1-ff61-403d-b869-a8e1a686515a": {
+      "nodeId": "ee7b84a1-ff61-403d-b869-a8e1a686515a",
+      "childNodes": [
+        {
+          "nodeId": "08b5c922-35f1-4a17-9ac2-522b1e3d09b8",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "1f7098ed-353d-4a5a-8d3e-55197837f32d",
+          "body": "Desculpe, tive um problema aqui. Vou te passar para um atendente.",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": 302.66666666666674,
+        "y": -338.6666666666668,
+        "width": 240,
+        "height": 145,
+        "isMinimized": false
+      }
+    }
+  },
+  "description": "",
+  "aiDescription": "",
+  "untrained": true,
+  "slotTypes": [
+    {
+      "name": "resumo",
+      "type": "NLX.Text",
+      "examples": [],
+      "sensitive": false,
+      "aiDescription": "",
+      "multiSelect": false
+    },
+    {
+      "name": "motivo",
+      "type": "motivoAtendimento",
+      "examples": [],
+      "sensitive": false,
+      "aiDescription": "",
+      "multiSelect": false
+    }
+  ],
+  "metadata": {
+    "path": "",
+    "tags": [],
+    "scopeTagsCache": {}
+  },
+  "mainLanguageCode": "pt-BR",
+  "languageCodes": [
+    "pt-BR",
+    "en-US"
+  ],
+  "mirroring": "none"
+}

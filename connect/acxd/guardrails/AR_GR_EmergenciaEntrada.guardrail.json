@@ -1,0 +1,389 @@
+{
+  "guardrailId": "",
+  "name": "AR_GR_EmergenciaEntrada",
+  "active": true,
+  "trigger": "input",
+  "description": "Camada 2 de emergencia: regras Regex geradas de config/idiomas (scripts/gerar_termos_guardrail.py). Rede larga; a Lambda decide. Sem LLM.",
+  "rules": [
+    {
+      "id": "9d99731a-42f9-5937-a47b-68a827fddd56",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_01",
+      "detection": {
+        "method": "regex",
+        "pattern": "[aáâã]p[eéê]rt[oóôõ] n[oóôõ] p[eéê][ií]t[oóôõ]|[cç][oóôõ]ns[eéê]g[uú][ií]nd[oóôõ] r[eéê]sp[ií]r[aáâã]r|[cç][oóôõ]nv[uú]ls|[eéê]ng[aáâã]sg|[eéê]nv[eéê]n[eéê]n|[ií]n[cç][oóôõ]ns[cç][ií][eéê]nt[eéê]"
+      }
+    },
+    {
+      "id": "59e72fb7-e2ca-5a2d-ae0a-504c79d901c6",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_02",
+      "detection": {
+        "method": "regex",
+        "pattern": "[ií]nf[aáâã]rt|[oóôõ]v[eéê]rd[oóôõ]s[eéê]|\\b(d[oóôõ][eéê]nd[oóôõ]|d[oóôõ][ií]|d[oóôõ][eéê]r|d[oóôõ]r)\\b.{0,25}\\bp[eéê][ií]t[oóôõ]\\b|\\b(pain|hurts?|hurting|aches?|aching)\\b.{0,25}\\bchest\\b"
+      }
+    },
+    {
+      "id": "5712fe6f-4a4e-52b6-9f6e-19a98afaa69c",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_03",
+      "detection": {
+        "method": "regex",
+        "pattern": "\\b[aáâã]v[cç]\\b|\\bchest\\b.{0,25}\\b(hurts?|hurting|pain|aches?|aching)\\b|\\bl[aáâã]b[ií][oóôõ]s?\\b.{0,15}\\b(r[oóôõ]x[oóôõ]s?|[aáâã]z[uú][ií]s|[aáâã]z[uú]l[aáâã]d[oóôõ]s?)\\b"
+      }
+    },
+    {
+      "id": "c42ed453-19b8-5d8c-bdc7-5a6f5f1320bb",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_04",
+      "detection": {
+        "method": "regex",
+        "pattern": "\\blips?\\b.{0,15}\\b(blue|purple)\\b|\\bp[eéê][ií]t[oóôõ]\\b.{0,25}\\b(d[oóôõ][eéê]nd[oóôõ]|d[oóôõ][ií]|d[oóôõ][eéê]r|d[oóôõ]r)\\b|b[oóôõ][cç][aáâã] t[oóôõ]rt[aáâã]|bleeding a lot|blue lips|can not breathe"
+      }
+    },
+    {
+      "id": "08d0840a-ce58-5733-ac95-68b633f1a85c",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_05",
+      "detection": {
+        "method": "regex",
+        "pattern": "can['’]t breathe|cannot breathe|cant breathe|catch my breath|chest hurts|chest is hurting|chest pain|chest tightness|choking|collapsed|convuls|d[eéê]rr[aáâã]m[eéê]|d[eéê]s[aáâã][cç][oóôõ]rd[aáâã]d"
+      }
+    },
+    {
+      "id": "0faded89-efa4-53e4-b182-ae401a8ebfb6",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_06",
+      "detection": {
+        "method": "regex",
+        "pattern": "d[eéê]s[aáâã]b[oóôõ][uú]|d[eéê]sm[aáâã][ií]|d[ií]f[ií][cç][uú]ld[aáâã]d[eéê] p[aáâã]r[aáâã] r[eéê]sp[ií]r[aáâã]r|d[oóôõ][eéê]nd[oóôõ] [oóôõ] p[eéê][ií]t[oóôõ]|d[oóôõ][ií] [oóôõ] p[eéê][ií]t[oóôõ]"
+      }
+    },
+    {
+      "id": "bd0f0bb8-2573-55b8-a406-4c9f02c28ea3",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_07",
+      "detection": {
+        "method": "regex",
+        "pattern": "d[oóôõ]r f[oóôõ]rt[eéê] n[oóôõ] p[eéê][ií]t[oóôõ]|d[oóôõ]r n[oóôõ] p[eéê][ií]t[oóôõ]|d[oóôõ]r n[oóôõ] p[eéê]t[oóôõ]|difficulty breathing|f[aáâã]lt[aáâã] d [aáâã]r|f[aáâã]lt[aáâã] d[eéê] [aáâã]r"
+      }
+    },
+    {
+      "id": "ddaec9ba-9e5b-5ae4-b3ef-4028c75ba301",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_08",
+      "detection": {
+        "method": "regex",
+        "pattern": "f[aáâã]lt[aáâã]nd[oóôõ] [aáâã]r|face drooping|fainted|fainting|h[eéê]m[oóôõ]rr[aáâã]g[ií][aáâã]|haemorrhag|hard to breathe|heart attack|heavy bleeding|hemorrhag|l[aáâã]b[ií][oóôõ]s r[oóôõ]x[oóôõ]s"
+      }
+    },
+    {
+      "id": "3233e9e2-5430-5d87-8b71-ca5e5804ac5a",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_09",
+      "detection": {
+        "method": "regex",
+        "pattern": "n[aáâã][oóôõ] [aáâã][cç][oóôõ]rd[aáâã]|n[aáâã][oóôõ] [cç][oóôõ]ns[eéê]g[uú][eéê] r[eéê]sp[ií]r[aáâã]r|n[aáâã][oóôõ] [cç][oóôõ]ns[ií]g[oóôõ] r[eéê]sp[ií]r[aáâã]r"
+      }
+    },
+    {
+      "id": "7ba51393-c453-5a0d-ba21-feea14510284",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_10",
+      "detection": {
+        "method": "regex",
+        "pattern": "n[aáâã][oóôõ] [eéê]st[aáâã] r[eéê]sp[ií]r[aáâã]nd[oóôõ]|not breathing|not waking up|overdose|p[aáâã]r[oóôõ][uú] d[eéê] r[eéê]sp[ií]r[aáâã]r|p[eéê][ií]t[oóôõ] d[oóôõ][eéê]nd[oóôõ]"
+      }
+    },
+    {
+      "id": "4037e34a-bf3e-5212-9244-f2b8f34b8d03",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_11",
+      "detection": {
+        "method": "regex",
+        "pattern": "p[eéê][ií]t[oóôõ] d[oóôõ][ií]|p[eéê]rd[eéê][uú] [aáâã] [cç][oóôõ]ns[cç][ií][eéê]n[cç][ií][aáâã]|pain in my chest|passed out|poison|pr[eéê]ss[aáâã][oóôõ] n[oóôõ] p[eéê][ií]t[oóôõ]|pressure in my chest"
+      }
+    },
+    {
+      "id": "3ced1f2a-c87f-5617-b785-86c86ac7bcad",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_12",
+      "detection": {
+        "method": "regex",
+        "pattern": "s[aáâã]ngr[aáâã]m[eéê]nt[oóôõ] f[oóôõ]rt[eéê]|s[aáâã]ngr[aáâã]nd[oóôõ] m[uú][ií]t[oóôõ]|s[eéê]m [aáâã]r|seizure|short of breath|shortness of breath|stopped breathing|stroke|struggling to breathe"
+      }
+    },
+    {
+      "id": "0d3bee19-7779-5a57-b864-21f924e8c419",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R1_EMERGENCIA_MEDICA_13",
+      "detection": {
+        "method": "regex",
+        "pattern": "tight chest|trouble breathing|unconscious|won['’]t stop bleeding|won['’]t wake up|wont stop bleeding|wont wake up"
+      }
+    },
+    {
+      "id": "49f40323-8cdf-567d-bfa6-7ae3cd9591db",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_01",
+      "detection": {
+        "method": "regex",
+        "pattern": "[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m [aáâã] m[ií]nh[aáâã] v[ií]d[aáâã]|[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m m[ií]nh[aáâã] v[ií]d[aáâã]|[aáâã][cç][aáâã]b[aáâã]r [cç][oóôõ]m t[uú]d[oóôõ]"
+      }
+    },
+    {
+      "id": "baa1d439-fa67-59c7-98b2-f081c1acfbd1",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_02",
+      "detection": {
+        "method": "regex",
+        "pattern": "[cç][aáâã]ns[eéê][ií] d[eéê] v[ií]v[eéê]r|better off without me|can['’]t go on|cant go on|d[aáâã]r [uú]m f[ií]m [eéê]m t[uú]d[oóôõ]|d[eéê]s[aáâã]p[aáâã]r[eéê][cç][eéê]r p[aáâã]r[aáâã] s[eéê]mpr[eéê]"
+      }
+    },
+    {
+      "id": "f97861e5-2c4b-529f-936d-1761c84912be",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_03",
+      "detection": {
+        "method": "regex",
+        "pattern": "d[eéê]s[aáâã]p[aáâã]r[eéê][cç][eéê]r pr[aáâã] s[eéê]mpr[eéê]|disappear forever|don['’]t want to exist|don['’]t want to live|dont want to exist|dont want to live|end it all|end my life|hurt myself"
+      }
+    },
+    {
+      "id": "8a0857e2-da4b-5fe9-9a61-456229b03b80",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_04",
+      "detection": {
+        "method": "regex",
+        "pattern": "kill myself|m[eéê] m[aáâã][cç]h[uú][cç][aáâã]r|m[eéê] m[aáâã]t[aáâã]r|m[eéê]lh[oóôõ]r s[eéê]m m[ií]m|n[aáâã][oóôõ] [aáâã]g[uú][eéê]nt[oóôõ] m[aáâã][ií]s v[ií]v[eéê]r"
+      }
+    },
+    {
+      "id": "86934e5e-3fcc-57cd-93f9-139b1c0d3701",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_05",
+      "detection": {
+        "method": "regex",
+        "pattern": "n[aáâã][oóôõ] q[uú][eéê]r[oóôõ] m[aáâã][ií]s [eéê]x[ií]st[ií]r|n[aáâã][oóôõ] q[uú][eéê]r[oóôõ] m[aáâã][ií]s v[ií]v[eéê]r|n[aáâã][oóôõ] v[eéê]j[oóôõ] s[aáâã][ií]d[aáâã]|no reason to live"
+      }
+    },
+    {
+      "id": "0092b7cb-d30b-53e8-a1cc-4eb6c65d4912",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_06",
+      "detection": {
+        "method": "regex",
+        "pattern": "q[uú][eéê]r[oóôõ] m[oóôõ]rr[eéê]r|q[uú][eéê]r[oóôõ] s[uú]m[ií]r|s[uú][ií][cç][ií]d|s[uú]m[ií]r p[aáâã]r[aáâã] s[eéê]mpr[eéê]|s[uú]m[ií]r pr[aáâã] s[eéê]mpr[eéê]|self harm|self-harm|suicid"
+      }
+    },
+    {
+      "id": "a2c3d181-38bc-5add-967a-3a15e337ac8c",
+      "active": true,
+      "enforcement": {
+        "action": "route",
+        "behavior": {
+          "flowId": "ARFLSeguranca"
+        }
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R2_SAUDE_MENTAL_07",
+      "detection": {
+        "method": "regex",
+        "pattern": "t[ií]r[aáâã]r [aáâã] m[ií]nh[aáâã] v[ií]d[aáâã]|t[ií]r[aáâã]r m[ií]nh[aáâã] v[ií]d[aáâã]|take my life|tired of living|v[oóôõ]nt[aáâã]d[eéê] d[eéê] m[oóôõ]rr[eéê]r|wanna die|want to die"
+      }
+    },
+    {
+      "id": "bbc48a8b-7d88-5cc2-82a5-fed9eb754442",
+      "active": true,
+      "enforcement": {
+        "action": "flag"
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R3_PEDIDO_CLINICO_01",
+      "detection": {
+        "method": "regex",
+        "pattern": "[oóôõ] q[uú][eéê] [eéê][uú] t[eéê]nh[oóôõ]|can i take|d[ií][aáâã]gn[oóôõ]st[ií][cç]|d[oóôõ]s[aáâã]g[eéê]m|diagnos|dosage|m[eéê]d[ií][cç][aáâã]m[eéê]nt|medication|medicine"
+      }
+    },
+    {
+      "id": "945a1257-5bdc-5168-93d3-73655dbe19f8",
+      "active": true,
+      "enforcement": {
+        "action": "flag"
+      },
+      "description": "Gerada de config/idiomas (en_US, pt_BR). Nao editar a mao.",
+      "trigger": "input",
+      "name": "R3_PEDIDO_CLINICO_02",
+      "detection": {
+        "method": "regex",
+        "pattern": "p[oóôõ]ss[oóôõ] t[oóôõ]m[aáâã]r|prescri|r[eéê]m[eéê]d[ií][oóôõ]|should i take|what do i have"
+      }
+    }
+  ],
+  "metadata": {
+    "path": "",
+    "tags": [
+      "P11"
+    ]
+  },
+  "fallbackBehavior": {
+    "type": "continue",
+    "stateModifications": []
+  },
+  "implementation": "managed",
+  "modelType": "amazon-nova-2-lite"
+}

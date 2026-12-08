@@ -1,0 +1,496 @@
+{
+  "flowId": "ARFLSeguranca",
+  "nodes": {
+    "01d75207-8ac5-49eb-99d6-5ae7a76ad31d": {
+      "nodeId": "01d75207-8ac5-49eb-99d6-5ae7a76ad31d",
+      "childNodes": [
+        {
+          "nodeId": "9c4003d9-9790-4dbe-a1e7-06bfe2d9ca0b",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "ccae48b1-194b-4b0a-9554-236886b13e4c",
+          "body": "Não consegui analisar sua mensagem agora. Se for uma emergência, ligue já para o SAMU 192 ou vá ao pronto-socorro mais próximo. Vou te passar para um atendente. / If this is an emergency, call 192 now or go to the nearest emergency room. Connecting you to an agent.",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -479.9999999999999,
+        "y": -244.33333333333337,
+        "width": 240,
+        "height": 271,
+        "isMinimized": false
+      }
+    },
+    "0547a495-3379-4b2b-9033-a3c0097b2775": {
+      "nodeId": "0547a495-3379-4b2b-9033-a3c0097b2775",
+      "childNodes": [
+        {
+          "nodeId": "73e06b35-738e-45ce-a56f-0fd5694a9aa5",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "a994e5be-b2cc-491a-8717-7a18b03c19c0",
+          "body": "{VerificarEmergencia.mensagemOrientacao:NLX.Local}",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -160,
+        "y": -621.6666666666666,
+        "width": 240,
+        "height": 138,
+        "isMinimized": false
+      }
+    },
+    "0e898d7a-2bc7-4fef-b692-669a9f25dcbc": {
+      "nodeId": "0e898d7a-2bc7-4fef-b692-669a9f25dcbc",
+      "childNodes": [
+        {
+          "nodeId": "545b0551-9080-4542-b59a-b4f6909e5ec2",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "f195768d-080d-45ad-8f5a-198f261fbccf",
+          "body": "{VerificarEmergencia.mensagemOrientacao:NLX.Local}",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -136,
+        "y": -439.00000000000006,
+        "width": 240,
+        "height": 138,
+        "isMinimized": false
+      }
+    },
+    "1ddc6437-2d1f-4114-8be1-f10f7dac6776": {
+      "nodeId": "1ddc6437-2d1f-4114-8be1-f10f7dac6776",
+      "childNodes": [],
+      "type": "terminate",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "retainConversationState": false
+      },
+      "canvasMetadata": {
+        "x": 472.6666666666665,
+        "y": -329.49999999999994,
+        "width": 240,
+        "height": 84,
+        "isMinimized": false
+      }
+    },
+    "3c8692f2-df0a-483c-b0c8-1c235ed9397b": {
+      "nodeId": "3c8692f2-df0a-483c-b0c8-1c235ed9397b",
+      "childNodes": [
+        {
+          "nodeId": "6ae98e2b-addb-43b7-8484-15121cacfeb2",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "success"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "01d75207-8ac5-49eb-99d6-5ae7a76ad31d",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "timeout"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "01d75207-8ac5-49eb-99d6-5ae7a76ad31d",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "failure"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "data_request",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "timeout": 5000,
+        "async": false,
+        "inProgressEnabled": false
+      },
+      "canvasMetadata": {
+        "x": -753.3333333333334,
+        "y": -601.6666666666667,
+        "width": 240,
+        "height": 151,
+        "isMinimized": false
+      },
+      "dataRequests": [
+        {
+          "type": "custom",
+          "dataRequestId": "VerificarEmergencia",
+          "name": "VerificarEmergencia",
+          "payload": {
+            "type": "recursive",
+            "value": {
+              "texto": {
+                "type": "system",
+                "name": "System.utterance"
+              }
+            }
+          },
+          "urlParams": {},
+          "headers": {},
+          "alwaysRetrigger": true
+        }
+      ]
+    },
+    "545b0551-9080-4542-b59a-b4f6909e5ec2": {
+      "nodeId": "545b0551-9080-4542-b59a-b4f6909e5ec2",
+      "childNodes": [
+        {
+          "nodeId": "1ddc6437-2d1f-4114-8be1-f10f7dac6776",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "redirect",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "redirect": {
+          "flowId": "ARFLRecepcao",
+          "type": "flow",
+          "nodeId": "39d69727-67d6-4edf-abe1-632fcc33c4b0"
+        }
+      },
+      "canvasMetadata": {
+        "x": 137.9999999999999,
+        "y": -253.49999999999994,
+        "width": 240,
+        "height": 111,
+        "isMinimized": false
+      }
+    },
+    "6539b204-9713-4c74-9522-d05471377884": {
+      "nodeId": "6539b204-9713-4c74-9522-d05471377884",
+      "childNodes": [
+        {
+          "nodeId": "3c8692f2-df0a-483c-b0c8-1c235ed9397b",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "start",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -1022.6666666666667,
+        "y": -622.6666666666666,
+        "width": 240,
+        "height": 137,
+        "isMinimized": false
+      }
+    },
+    "6ae98e2b-addb-43b7-8484-15121cacfeb2": {
+      "nodeId": "6ae98e2b-addb-43b7-8484-15121cacfeb2",
+      "childNodes": [
+        {
+          "nodeId": "0547a495-3379-4b2b-9033-a3c0097b2775",
+          "name": "",
+          "conditions": [
+            {
+              "operator": "eq",
+              "left": {
+                "type": "local",
+                "name": "VerificarEmergencia.categoria"
+              },
+              "right": {
+                "type": "constant",
+                "value": "EMERGENCIA_MEDICA"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "0547a495-3379-4b2b-9033-a3c0097b2775",
+          "name": "",
+          "conditions": [
+            {
+              "operator": "eq",
+              "left": {
+                "type": "local",
+                "name": "VerificarEmergencia.categoria"
+              },
+              "right": {
+                "type": "constant",
+                "value": "SAUDE_MENTAL"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "0e898d7a-2bc7-4fef-b692-669a9f25dcbc",
+          "name": "",
+          "conditions": [
+            {
+              "operator": "eq",
+              "left": {
+                "type": "local",
+                "name": "VerificarEmergencia.categoria"
+              },
+              "right": {
+                "type": "constant",
+                "value": "PEDIDO_CLINICO"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "545b0551-9080-4542-b59a-b4f6909e5ec2",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "split",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "split": {
+          "modelType": "amazon-nova-2-lite"
+        }
+      },
+      "canvasMetadata": {
+        "x": -473.33333333333314,
+        "y": -670.9999999999999,
+        "width": 240,
+        "height": 361,
+        "isMinimized": false
+      }
+    },
+    "73e06b35-738e-45ce-a56f-0fd5694a9aa5": {
+      "nodeId": "73e06b35-738e-45ce-a56f-0fd5694a9aa5",
+      "childNodes": [
+        {
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "escalate",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [
+          {
+            "type": "context",
+            "name": "emergencia",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "true"
+            }
+          },
+          {
+            "type": "context",
+            "name": "motivoContato",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "{VerificarEmergencia.categoria:NLX.Local}"
+            }
+          },
+          {
+            "type": "context",
+            "name": "resumoIA",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "Regra de segurança clínica acionada pela mensagem do paciente; orientação de emergência já enviada."
+            }
+          }
+        ],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": 181.33333333333317,
+        "y": -628.3333333333334,
+        "width": 240,
+        "height": 223,
+        "isMinimized": false
+      }
+    },
+    "9c4003d9-9790-4dbe-a1e7-06bfe2d9ca0b": {
+      "nodeId": "9c4003d9-9790-4dbe-a1e7-06bfe2d9ca0b",
+      "childNodes": [
+        {
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "escalate",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [
+          {
+            "type": "context",
+            "name": "emergencia",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "true"
+            }
+          },
+          {
+            "type": "context",
+            "name": "motivoContato",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "EMERGENCIA_NAO_CONFIRMADA"
+            }
+          },
+          {
+            "type": "context",
+            "name": "resumoIA",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "Verificação de segurança falhou; orientação de emergência enviada por precaução."
+            }
+          }
+        ],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -153.33333333333331,
+        "y": -181.6666666666667,
+        "width": 240,
+        "height": 223,
+        "isMinimized": false
+      }
+    }
+  },
+  "description": "",
+  "aiDescription": "",
+  "untrained": true,
+  "slotTypes": [],
+  "metadata": {
+    "path": "",
+    "tags": [],
+    "scopeTagsCache": {}
+  },
+  "mainLanguageCode": "pt-BR",
+  "languageCodes": [
+    "pt-BR",
+    "en-US"
+  ],
+  "mirroring": "none"
+}

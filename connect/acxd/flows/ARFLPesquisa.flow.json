@@ -1,0 +1,265 @@
+{
+  "flowId": "ARFLPesquisa",
+  "nodes": {
+    "13eaff0f-3bd0-412f-b6fa-dadb967df3d9": {
+      "nodeId": "13eaff0f-3bd0-412f-b6fa-dadb967df3d9",
+      "childNodes": [
+        {
+          "nodeId": "72fa03cb-cae7-49ab-89ea-82f58395230e",
+          "name": "",
+          "conditions": [
+            {
+              "operator": "exists",
+              "left": {
+                "type": "slot",
+                "name": "nota"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "cb10c0ec-e516-4514-baf6-396b27a38ede",
+          "name": "",
+          "conditions": [
+            {
+              "operator": "not_exists",
+              "left": {
+                "type": "slot",
+                "name": "nota"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "user_choice",
+      "messages": [
+        {
+          "messageId": "4d0b7a7e-12f1-49e9-904b-3795bba0f896",
+          "body": "Obrigado pelo contato! Antes de encerrar: de 1 a 5, como você avalia este atendimento? (1 = muito ruim, 5 = excelente)",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "choice": {
+          "showChoices": false,
+          "multiSelect": false,
+          "choiceDisplayFormat": "dropdown",
+          "associatedSlotTypeIds": [],
+          "idField": "",
+          "labelField": "",
+          "source": "slotType",
+          "slotTypeId": "nota",
+          "selectedChoiceLabel": "nota"
+        }
+      },
+      "canvasMetadata": {
+        "x": -640,
+        "y": -873.6666666666667,
+        "width": 240,
+        "height": 278,
+        "isMinimized": false
+      }
+    },
+    "275ef8ed-4bc2-41ef-a369-d0cd4f85483e": {
+      "nodeId": "275ef8ed-4bc2-41ef-a369-d0cd4f85483e",
+      "childNodes": [
+        {
+          "nodeId": "13eaff0f-3bd0-412f-b6fa-dadb967df3d9",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "start",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -982.6666666666666,
+        "y": -890.6666666666666,
+        "width": 240,
+        "height": 198,
+        "isMinimized": false
+      }
+    },
+    "3abd98aa-4310-412c-9444-fe915dd738b7": {
+      "nodeId": "3abd98aa-4310-412c-9444-fe915dd738b7",
+      "childNodes": [],
+      "type": "terminate",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "retainConversationState": false
+      },
+      "canvasMetadata": {
+        "x": 218.66666666666663,
+        "y": -482.99999999999994,
+        "width": 240,
+        "height": 84,
+        "isMinimized": false
+      }
+    },
+    "72fa03cb-cae7-49ab-89ea-82f58395230e": {
+      "nodeId": "72fa03cb-cae7-49ab-89ea-82f58395230e",
+      "childNodes": [
+        {
+          "nodeId": "cb10c0ec-e516-4514-baf6-396b27a38ede",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "success"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "cb10c0ec-e516-4514-baf6-396b27a38ede",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "timeout"
+              }
+            }
+          ]
+        },
+        {
+          "nodeId": "cb10c0ec-e516-4514-baf6-396b27a38ede",
+          "name": "",
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "failure"
+              }
+            }
+          ]
+        }
+      ],
+      "type": "data_request",
+      "messages": [],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": "",
+        "timeout": 5000,
+        "async": false,
+        "inProgressEnabled": false
+      },
+      "canvasMetadata": {
+        "x": -281.33333333333337,
+        "y": -889.6666666666666,
+        "width": 240,
+        "height": 151,
+        "isMinimized": false
+      },
+      "dataRequests": [
+        {
+          "type": "custom",
+          "dataRequestId": "RegistrarPesquisa",
+          "name": "RegistrarPesquisa",
+          "payload": {
+            "type": "recursive",
+            "value": {
+              "nota": {
+                "type": "slot",
+                "name": "nota"
+              },
+              "tipo": {
+                "type": "constant",
+                "value": ""
+              }
+            }
+          },
+          "urlParams": {},
+          "headers": {},
+          "alwaysRetrigger": true
+        }
+      ]
+    },
+    "cb10c0ec-e516-4514-baf6-396b27a38ede": {
+      "nodeId": "cb10c0ec-e516-4514-baf6-396b27a38ede",
+      "childNodes": [
+        {
+          "nodeId": "3abd98aa-4310-412c-9444-fe915dd738b7",
+          "name": "",
+          "conditions": []
+        }
+      ],
+      "type": "basic",
+      "messages": [
+        {
+          "messageId": "ae99ad1b-94db-498d-a33a-583b72e43480",
+          "body": "Obrigado! Sua opinião ajuda a Ares Saúde a melhorar o atendimento.",
+          "type": "text",
+          "skipTranslation": false,
+          "metadata": {
+            "alternatePhrasings": []
+          }
+        }
+      ],
+      "modalities": {},
+      "metadata": {
+        "stateModifications": [],
+        "name": ""
+      },
+      "canvasMetadata": {
+        "x": -80.00000000000003,
+        "y": -580.3333333333334,
+        "width": 240,
+        "height": 163,
+        "isMinimized": false
+      }
+    }
+  },
+  "description": "",
+  "aiDescription": "",
+  "untrained": true,
+  "slotTypes": [
+    {
+      "name": "nota",
+      "type": "notaAtendimento",
+      "examples": [],
+      "sensitive": false,
+      "aiDescription": "",
+      "multiSelect": false
+    }
+  ],
+  "metadata": {
+    "path": "",
+    "tags": [],
+    "scopeTagsCache": {}
+  },
+  "mainLanguageCode": "pt-BR",
+  "languageCodes": [
+    "pt-BR",
+    "en-US"
+  ],
+  "mirroring": "none"
+}
