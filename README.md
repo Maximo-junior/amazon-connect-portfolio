@@ -28,7 +28,7 @@ A trilha tem duas fases bem diferentes. Os Projetos 1 a 8 cobriram os fundamento
 | Projeto | Escopo técnico principal | Status |
 | --- | --- | --- |
 | P7 — Ares Serverless | Amazon Connect, Lambda, DynamoDB, IAM, validação e tratamento de erros | Concluído |
-| [P8 — Ares Conversational](./projeto-8-conversational) | Atendimento conversacional por voz com NLU: Amazon Connect (`AR_CF_Conversational`), Amazon Lex V2 (`AR_Lex_AtendimentoAres`), AWS Lambda (`AR_LF_ConsultaExame`), DynamoDB (`AR_TB_Pacientes`) e chamadas PSTN via DID US | Concluído |
+| [P8 — Ares Conversational](./projeto-8-ares-conversational) | Atendimento conversacional por voz com NLU: Amazon Connect (`AR_CF_Conversational`), Amazon Lex V2 (`AR_Lex_AtendimentoAres`), AWS Lambda (`AR_LF_ConsultaExame`), DynamoDB (`AR_TB_Pacientes`) e chamadas PSTN via DID US | Concluído |
 
 ### Fase 3 — Atendimento digital com IA
 
@@ -36,7 +36,9 @@ Conta AWS nova, Terraform desde o primeiro recurso e o paciente atendido por cha
 
 | Projeto | Escopo técnico principal | Status |
 | --- | --- | --- |
-| [P9 — Ares Digital Front Door](./projeto-9-digital-front-door) | Fundação da conta nova, chat web (`Ares_Fluxo_Recepcao_Digital`), identificação via DynamoDB (`AR_TB_Pacientes`), IA de recepção com Amazon Bedrock (`AR_LF_Recepcao_Classificar`) e handoff com contexto exibido em tempo real na View customizada `AR_VW_Ficha_Paciente` (`AR_FL_Guia_Atendente`) | Concluído |
+| [P9 — Ares Digital Front Door](./projeto-9-ares-digital-front-door) | Fundação da conta nova, chat web (`Ares_Fluxo_Recepcao_Digital`), identificação via DynamoDB (`AR_TB_Pacientes`), IA de recepção com Amazon Bedrock (`AR_LF_Recepcao_Classificar`) e handoff com contexto exibido em tempo real na View customizada `AR_VW_Ficha_Paciente` (`AR_FL_Guia_Atendente`) | Concluído |
+| [P10 — Ares Conversational Messaging](./projeto-10-conversational-messaging) | Segurança clínica com regra determinística antes da IA, posição na fila sem Lambda, horário e feriados por herança, contact tags, limite de fila, pesquisas CSAT e NPS (`AR_TB_Pesquisas`) e painel de SLA por fila (`AR_DASH_SLA_Chat`) | Concluído |
+| [P11 — Ares com IA nativa do Amazon Connect](./projeto-11-ai-nativa) | Recepcionista de IA no agentic CX designer (`AR_ACX_Recepcao`), segurança clínica em três pontos com guardrail e Lambda (`AR_LF_Emergencia_Verificar`), português e inglês por registro único de idiomas, ficha da atendente por Terraform (`AR_VW_Ficha_RecepcaoIA`), assistente da atendente no AI agent designer e fallback humano | Concluído |
 
 ## 🏗️ Arquitetura alvo
 
