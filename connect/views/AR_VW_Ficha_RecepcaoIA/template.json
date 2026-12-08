@@ -1,0 +1,112 @@
+{
+  "Head": {
+    "Configuration": {
+      "Layout": {
+        "Columns": [12]
+      }
+    },
+    "Integrations": [],
+    "Title": "AR_VW_Ficha_RecepcaoIA"
+  },
+  "Body": [
+    {
+      "_id": "Cabecalho",
+      "Type": "TemplateStringComponent",
+      "Props": {
+        "TemplateString": "<div style=\"background: linear-gradient(135deg, #008000 0%, #0F4D0F 100%); color: #FFFFFF; padding: 18px 24px; border-radius: 12px; font-family: sans-serif;\">\n  <div style=\"font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;\">Ecossistema Ares Saúde • Atendimento Digital</div>\n  <div style=\"font-size: 20px; font-weight: 700; margin-top: 6px;\">Ficha da Recepção com IA</div>\n  <div style=\"font-size: 13px; margin-top: 6px; color: #F8FAFC;\">Contexto entregue pela recepcionista de IA do Connect. O paciente não precisa repetir o pedido.</div>\n</div>"
+      },
+      "Content": []
+    },
+    {
+      "_id": "Identificacao",
+      "Type": "AttributeBar",
+      "Props": {
+        "Attributes": [
+          { "Label": "Paciente", "Value": "$.paciente_nome" },
+          { "Label": "ID Paciente", "Value": "$.paciente_id" },
+          { "Label": "Canal", "Value": "$.canal" },
+          { "Label": "Idioma", "Value": "$.idioma" }
+        ]
+      },
+      "Content": [],
+      "Configuration": {
+        "Style": {
+          "--attribute-bar-background-color": "#1c4d08",
+          "--attribute-bar-label-color": "#ffffff",
+          "--attribute-bar-value-color": "#ffffff",
+          "--attribute-bar-divider-width": "1px",
+          "--attribute-bar-divider-color": "#ffffff",
+          "--attribute-bar-divider-style": "solid",
+          "--attribute-bar-value-font-size": "1rem"
+        }
+      }
+    },
+    {
+      "_id": "Triagem",
+      "Type": "AttributeSection",
+      "Props": {
+        "Items": [
+          { "Label": "Motivo do contato", "Value": "$.motivo" },
+          { "Label": "Emergência", "Value": "$.emergencia" },
+          { "Label": "Categoria de segurança", "Value": "$.categoria_seguranca" }
+        ]
+      },
+      "Content": [],
+      "Configuration": {
+        "Style": {
+          "--attribute-section-background-color": "#1c4d08",
+          "--attribute-section-label-color": "#f5f5f5",
+          "--attribute-section-value-color": "#ffffff"
+        },
+        "Layout": {
+          "Columns": ["4", "4", "4"]
+        }
+      }
+    },
+    {
+      "_id": "Resumo",
+      "Type": "Section",
+      "Props": {
+        "Heading": "Resumo da recepção"
+      },
+      "Content": [
+        {
+          "_id": "ResumoTexto",
+          "Type": "AttributeSection",
+          "Props": {
+            "Items": [
+              { "Label": "Resumo", "Value": "$.resumo_ia" }
+            ]
+          },
+          "Content": [],
+          "Configuration": {
+            "Style": {
+              "--attribute-section-background-color": "#1c4d08",
+              "--attribute-section-label-color": "#ffffff",
+              "--attribute-section-value-color": "#ffffff"
+            },
+            "Layout": {
+              "Columns": ["12"],
+              "Align": "left"
+            }
+          }
+        }
+      ],
+      "Configuration": {
+        "Style": {
+          "--section-border-color": "#f8f8f8",
+          "--section-background-color": "#1c4d08",
+          "--section-heading-color": "#ffffff"
+        }
+      }
+    },
+    {
+      "_id": "Protocolo",
+      "Type": "TemplateStringComponent",
+      "Props": {
+        "TemplateString": "<div style=\"background: #F8F7FC; border: 1px solid #DDD6FE; border-left: 4px solid #0F4D0F; border-radius: 10px; padding: 14px 20px; font-family: sans-serif; margin-top: 6px;\">\n  <div style=\"font-size: 12px; font-weight: 700; color: #0F4D0F; text-transform: uppercase; letter-spacing: 0.5px;\">Protocolo de atendimento</div>\n  <div style=\"font-size: 13px; color: #334155; margin-top: 6px; line-height: 1.5;\">\n    • Se Emergência = true, confirme que o paciente recebeu a orientação do SAMU 192 e não faça triagem clínica pelo chat.<br>\n    • Não dê diagnóstico, interpretação de exame nem orientação de medicamento. Para preparo de exame, use o texto oficial do assistente.\n  </div>\n</div>"
+      },
+      "Content": []
+    }
+  ]
+}

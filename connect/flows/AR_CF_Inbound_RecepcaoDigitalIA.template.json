@@ -194,7 +194,7 @@
       },
       "9ca9a16b-5a22-442c-8434-b7bfed3717db": {
         "position": {
-          "x": 2360.8,
+          "x": 2860,
           "y": -104.8
         }
       },
@@ -405,6 +405,27 @@
         "dynamicParams": [
           "categoriaSeguranca"
         ]
+      },
+      "Evento ficha atendente": {
+        "position": {
+          "x": 2140,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Evento fila chat": {
+        "position": {
+          "x": 2380,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Evento pesquisa": {
+        "position": {
+          "x": 2620,
+          "y": 200
+        },
+        "isFriendlyName": true
       }
     },
     "Annotations": [],
@@ -428,7 +449,7 @@
         "NextAction": "Apoio ao atendente-Tam4kxurah",
         "Errors": [
           {
-            "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+            "NextAction": "Evento ficha atendente",
             "ErrorType": "NoMatchingError"
           }
         ]
@@ -441,10 +462,10 @@
       "Identifier": "Apoio ao atendente-Tam4kxurah",
       "Type": "UpdateContactData",
       "Transitions": {
-        "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+        "NextAction": "Evento ficha atendente",
         "Errors": [
           {
-            "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+            "NextAction": "Evento ficha atendente",
             "ErrorType": "NoMatchingError"
           }
         ]
@@ -960,6 +981,60 @@
         "Errors": [
           {
             "NextAction": "Fila Prioritario",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "DefaultAgentUI": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_GUIA_RECEPCAO_IA>"
+        }
+      },
+      "Identifier": "Evento ficha atendente",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "Evento fila chat",
+        "Errors": [
+          {
+            "NextAction": "Evento fila chat",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerQueue": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_QUEUE_CHAT>"
+        }
+      },
+      "Identifier": "Evento fila chat",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "Evento pesquisa",
+        "Errors": [
+          {
+            "NextAction": "Evento pesquisa",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerRemaining": "arn:aws:connect:us-east-1:<ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_DISCONNECT_PESQUISA>"
+        }
+      },
+      "Identifier": "Evento pesquisa",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+        "Errors": [
+          {
+            "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
             "ErrorType": "NoMatchingError"
           }
         ]
