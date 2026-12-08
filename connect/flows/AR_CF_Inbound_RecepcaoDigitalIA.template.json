@@ -194,7 +194,7 @@
       },
       "9ca9a16b-5a22-442c-8434-b7bfed3717db": {
         "position": {
-          "x": 2860,
+          "x": 3340,
           "y": -104.8
         }
       },
@@ -424,6 +424,37 @@
         "position": {
           "x": 2620,
           "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Tags do contato": {
+        "position": {
+          "x": 2860,
+          "y": 200
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Tags": {
+            "Emergencia": {
+              "useDynamic": true
+            },
+            "Motivo": {
+              "useDynamic": true
+            }
+          }
+        }
+      },
+      "Horario de atendimento": {
+        "position": {
+          "x": 3100,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
+      "Msg fora do horario": {
+        "position": {
+          "x": 3340,
+          "y": 360
         },
         "isFriendlyName": true
       }
@@ -1031,10 +1062,83 @@
       "Identifier": "Evento pesquisa",
       "Type": "UpdateContactEventHooks",
       "Transitions": {
+        "NextAction": "Tags do contato",
+        "Errors": [
+          {
+            "NextAction": "Tags do contato",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Tags": {
+          "Project": "Ares",
+          "Env": "dev",
+          "Projeto": "P11",
+          "Emergencia": "$.Attributes.emergencia",
+          "Motivo": "$.Attributes.motivoContato"
+        }
+      },
+      "Identifier": "Tags do contato",
+      "Type": "TagContact",
+      "Transitions": {
+        "NextAction": "Horario de atendimento",
+        "Errors": [
+          {
+            "NextAction": "Horario de atendimento",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "Horario de atendimento",
+      "Type": "CheckHoursOfOperation",
+      "Transitions": {
         "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+        "Conditions": [
+          {
+            "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "True"
+              ]
+            }
+          },
+          {
+            "NextAction": "Msg fora do horario",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "False"
+              ]
+            }
+          }
+        ],
         "Errors": [
           {
             "NextAction": "9ca9a16b-5a22-442c-8434-b7bfed3717db",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "No momento nosso atendimento humano está fechado. Funcionamos de segunda a sexta, das 7h às 19h. Você pode voltar nesse horário. Em caso de emergência, ligue para o SAMU 192 ou procure o pronto-socorro mais próximo."
+      },
+      "Identifier": "Msg fora do horario",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
+        "Errors": [
+          {
+            "NextAction": "8352e136-27b0-48b5-a4c0-e7daa9b5be73",
             "ErrorType": "NoMatchingError"
           }
         ]

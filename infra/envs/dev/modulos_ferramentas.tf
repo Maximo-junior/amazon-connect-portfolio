@@ -110,10 +110,16 @@ module "mod_identificar_paciente" {
     primeiroNome = ""
   }
 
-  # So o pacienteId vai para o contato (principio da necessidade): e o que as
-  # outras ferramentas (recontato, pesquisa, historico) leem.
+  # Vao para o contato so o que alguem usa (principio da necessidade):
+  # pacienteId para as outras ferramentas (recontato, pesquisa, historico) e
+  # primeiroNome para a ficha da atendente (AR_VW_Ficha_RecepcaoIA), que antes
+  # mostrava "-" quando a identificacao era feita pela IA (achado 95). O
+  # caminho do WhatsApp ja gravava o primeiroNome pelo fluxo principal.
   gravar_atributos = {
     quando_status = "ENCONTRADO"
-    atributos     = { pacienteId = "pacienteId" }
+    atributos = {
+      pacienteId   = "pacienteId"
+      primeiroNome = "primeiroNome"
+    }
   }
 }
