@@ -1,0 +1,338 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "7ddb3909-5ac6-45ac-8d6f-0b32a7143162",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "7ddb3909-5ac6-45ac-8d6f-0b32a7143162": {
+        "position": {
+          "x": 170.4,
+          "y": 28
+        }
+      },
+      "b01fde7c-5549-4d38-984a-5e90536a2f62": {
+        "position": {
+          "x": 635.2,
+          "y": 16.8
+        }
+      },
+      "Loop posicao fila": {
+        "position": {
+          "x": 412.8,
+          "y": 37.6
+        },
+        "isFriendlyName": true
+      },
+      "Espera 20 segundos lab": {
+        "position": {
+          "x": 1470.4,
+          "y": 123.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "TimeLimitSeconds": {
+            "unit": 1
+          }
+        },
+        "timeoutUnit": {
+          "display": "Seconds",
+          "value": "second"
+        }
+      },
+      "Mensagem posicao": {
+        "position": {
+          "x": 1121.6,
+          "y": 88
+        },
+        "isFriendlyName": true
+      },
+      "Posicao do paciente": {
+        "position": {
+          "x": 636,
+          "y": 128
+        },
+        "isFriendlyName": true
+      },
+      "Posicao 2": {
+        "position": {
+          "x": 1135.2,
+          "y": 496
+        },
+        "isFriendlyName": true
+      },
+      "Posicao 1.": {
+        "position": {
+          "x": 1128.8,
+          "y": 311.2
+        },
+        "isFriendlyName": true
+      },
+      "Posicao 3": {
+        "position": {
+          "x": 1136,
+          "y": 678.4
+        },
+        "isFriendlyName": true
+      },
+      "Classifica posicao": {
+        "position": {
+          "x": 863.2,
+          "y": 322.4
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [
+          {
+            "id": "ac398c6d-d6ab-49d2-8413-e6ae1f24eb22",
+            "operator": {
+              "name": "Is less or equal",
+              "value": "LessThanOrEqualTo",
+              "shortDisplay": "<="
+            },
+            "value": "1"
+          },
+          {
+            "id": "1df995e7-af79-4af0-bcc3-f4bdc19c7ee2",
+            "operator": {
+              "name": "Is less or equal",
+              "value": "LessThanOrEqualTo",
+              "shortDisplay": "<="
+            },
+            "value": "2"
+          },
+          {
+            "id": "a74d0bf9-0c2a-4c86-9821-e62cad495726",
+            "operator": {
+              "name": "Is less or equal",
+              "value": "LessThanOrEqualTo",
+              "shortDisplay": "<="
+            },
+            "value": "3"
+          }
+        ]
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Obrigado! Você está na fila e em instantes um dos nossos atendentes vai falar com você. Por favor, mantenha esta janela aberta."
+      },
+      "Identifier": "7ddb3909-5ac6-45ac-8d6f-0b32a7143162",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Loop posicao fila",
+        "Errors": [
+          {
+            "NextAction": "Loop posicao fila",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "b01fde7c-5549-4d38-984a-5e90536a2f62",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "LoopCount": "3",
+        "LoopName": "AtualizacoesFila"
+      },
+      "Identifier": "Loop posicao fila",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "b01fde7c-5549-4d38-984a-5e90536a2f62",
+        "Conditions": [
+          {
+            "NextAction": "Posicao do paciente",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "b01fde7c-5549-4d38-984a-5e90536a2f62",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "b01fde7c-5549-4d38-984a-5e90536a2f62",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "TimeLimitSeconds": "20"
+      },
+      "Identifier": "Espera 20 segundos lab",
+      "Type": "Wait",
+      "Transitions": {
+        "NextAction": "Loop posicao fila",
+        "Conditions": [
+          {
+            "NextAction": "Loop posicao fila",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "WaitCompleted"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Loop posicao fila",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Você continua na fila e não perdeu seu lugar. Obrigado por aguardar!"
+      },
+      "Identifier": "Mensagem posicao",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Espera 20 segundos lab",
+        "Errors": [
+          {
+            "NextAction": "Espera 20 segundos lab",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueChannel": "Chat",
+        "GetContactMetric": "True"
+      },
+      "Identifier": "Posicao do paciente",
+      "Type": "GetMetricData",
+      "Transitions": {
+        "NextAction": "Classifica posicao",
+        "Errors": [
+          {
+            "NextAction": "Espera 20 segundos lab",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sua posição na fila agora é 2. Obrigado por aguardar!"
+      },
+      "Identifier": "Posicao 2",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Espera 20 segundos lab",
+        "Errors": [
+          {
+            "NextAction": "Espera 20 segundos lab",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Você é o próximo da fila! Em instantes um atendente vai falar com você."
+      },
+      "Identifier": "Posicao 1.",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Espera 20 segundos lab",
+        "Errors": [
+          {
+            "NextAction": "Espera 20 segundos lab",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sua posição na fila agora é 3. Obrigado por aguardar!"
+      },
+      "Identifier": "Posicao 3",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Espera 20 segundos lab",
+        "Errors": [
+          {
+            "NextAction": "Espera 20 segundos lab",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Metrics.Contact.PositionInQueue"
+      },
+      "Identifier": "Classifica posicao",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Mensagem posicao",
+        "Conditions": [
+          {
+            "NextAction": "Posicao 1.",
+            "Condition": {
+              "Operator": "NumberLessOrEqualTo",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "Posicao 2",
+            "Condition": {
+              "Operator": "NumberLessOrEqualTo",
+              "Operands": [
+                "2"
+              ]
+            }
+          },
+          {
+            "NextAction": "Posicao 3",
+            "Condition": {
+              "Operator": "NumberLessOrEqualTo",
+              "Operands": [
+                "3"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Mensagem posicao",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    }
+  ]
+}

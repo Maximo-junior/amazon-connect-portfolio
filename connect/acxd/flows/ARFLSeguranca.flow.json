@@ -394,6 +394,15 @@
               "type": "constant",
               "value": "{VerificarEmergencia.categoria:NLX.Local}"
             }
+          },
+          {
+            "type": "context",
+            "name": "resumoIA",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "Regra de segurança clínica acionada pela mensagem do paciente; orientação de emergência já enviada."
+            }
           }
         ],
         "name": ""
@@ -402,7 +411,7 @@
         "x": 181.33333333333317,
         "y": -628.3333333333334,
         "width": 240,
-        "height": 201,
+        "height": 223,
         "isMinimized": false
       }
     },
@@ -447,6 +456,15 @@
               "type": "constant",
               "value": "EMERGENCIA_NAO_CONFIRMADA"
             }
+          },
+          {
+            "type": "context",
+            "name": "resumoIA",
+            "modification": "set",
+            "value": {
+              "type": "constant",
+              "value": "Verificação de segurança falhou; orientação de emergência enviada por precaução."
+            }
           }
         ],
         "name": ""
@@ -455,7 +473,7 @@
         "x": -153.33333333333331,
         "y": -181.6666666666667,
         "width": 240,
-        "height": 201,
+        "height": 223,
         "isMinimized": false
       }
     }
