@@ -8,38 +8,71 @@
 locals {
   guia_show_view_id  = "a1f00001-0000-4000-8000-000000000001"
   guia_disconnect_id = "a1f00001-0000-4000-8000-000000000002"
+  guia_compare_id    = "a1f00001-0000-4000-8000-000000000003"
+  guia_show_emerg_id = "a1f00001-0000-4000-8000-000000000004"
+
+  # O ShowView converte o texto "true" do atributo em booleano, e o esquema
+  # da view so aceita texto ou numero (achado 103). Por isso o guia testa o
+  # atributo e manda para a ficha um rotulo literal: "Sim" ou "Nao".
+  guia_view_data_base = {
+    paciente_nome       = "$.Attributes.primeiroNome"
+    paciente_id         = "$.Attributes.pacienteId"
+    canal               = "$.Attributes.canal"
+    idioma              = "$.Attributes.idioma"
+    motivo              = "$.Attributes.motivoContato"
+    categoria_seguranca = "$.Attributes.categoriaSeguranca"
+    resumo_ia           = "$.Attributes.resumoIA"
+  }
+
+  guia_erros_para_disconnect = [
+    { NextAction = local.guia_disconnect_id, ErrorType = "NoMatchingCondition" },
+    { NextAction = local.guia_disconnect_id, ErrorType = "NoMatchingError" },
+    { NextAction = local.guia_disconnect_id, ErrorType = "TimeLimitExceeded" },
+  ]
 
   guia_recepcao_ia = {
     Version     = "2019-10-30"
-    StartAction = local.guia_show_view_id
+    StartAction = local.guia_compare_id
     Metadata    = {}
     Actions = [
+      {
+        Identifier = local.guia_compare_id
+        Type       = "Compare"
+        Parameters = { ComparisonValue = "$.Attributes.emergencia" }
+        Transitions = {
+          NextAction = local.guia_show_view_id
+          Conditions = [
+            { NextAction = local.guia_show_emerg_id, Condition = { Operator = "Equals", Operands = ["true"] } },
+          ]
+          Errors = [
+            { NextAction = local.guia_show_view_id, ErrorType = "NoMatchingCondition" },
+          ]
+        }
+      },
+      {
+        Identifier = local.guia_show_emerg_id
+        Type       = "ShowView"
+        Parameters = {
+          ViewResource               = { Id = awscc_connect_view_version.ficha_recepcao_ia_v1.view_version_arn }
+          InvocationTimeLimitSeconds = "300"
+          ViewData                   = merge(local.guia_view_data_base, { emergencia = "Sim" })
+        }
+        Transitions = {
+          NextAction = local.guia_disconnect_id
+          Errors     = local.guia_erros_para_disconnect
+        }
+      },
       {
         Identifier = local.guia_show_view_id
         Type       = "ShowView"
         Parameters = {
-          ViewResource = {
-            Id = awscc_connect_view_version.ficha_recepcao_ia_v1.view_version_arn
-          }
+          ViewResource               = { Id = awscc_connect_view_version.ficha_recepcao_ia_v1.view_version_arn }
           InvocationTimeLimitSeconds = "300"
-          ViewData = {
-            paciente_nome       = "$.Attributes.primeiroNome"
-            paciente_id         = "$.Attributes.pacienteId"
-            canal               = "$.Attributes.canal"
-            idioma              = "$.Attributes.idioma"
-            motivo              = "$.Attributes.motivoContato"
-            emergencia          = "$.Attributes.emergencia"
-            categoria_seguranca = "$.Attributes.categoriaSeguranca"
-            resumo_ia           = "$.Attributes.resumoIA"
-          }
+          ViewData                   = merge(local.guia_view_data_base, { emergencia = "Não" })
         }
         Transitions = {
           NextAction = local.guia_disconnect_id
-          Errors = [
-            { NextAction = local.guia_disconnect_id, ErrorType = "NoMatchingCondition" },
-            { NextAction = local.guia_disconnect_id, ErrorType = "NoMatchingError" },
-            { NextAction = local.guia_disconnect_id, ErrorType = "TimeLimitExceeded" },
-          ]
+          Errors     = local.guia_erros_para_disconnect
         }
       },
       {
