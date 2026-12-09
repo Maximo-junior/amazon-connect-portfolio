@@ -2,19 +2,34 @@
 import { useAtendimentoStore } from '@/stores/atendimento'
 import { corAvatar, hora, iniciais, rotuloIdioma } from '@/utils/formato'
 import StatusEntrega from './StatusEntrega.vue'
+import type { Mensagem } from '@/types/atendimento'
 
 const store = useAtendimentoStore()
+function previa(m?: Mensagem): string {
+  if (!m) return ''
+  if (m.anexo?.tipo === 'imagem') return '📷 Foto'
+  if (m.anexo?.tipo === 'audio') return '🎤 Áudio'
+  if (m.anexo) return `📄 ${m.anexo.nome}`
+  return m.texto
+}
 </script>
 
 <template>
   <aside class="lista">
     <header class="topo">
-      <div class="avatar" :style="{ background: '#00a884' }">AR</div>
+      <div class="avatar" :style="{ background: '#00a884' }">{{ store.agente.nome ? iniciais(store.agente.nome) : '…' }}</div>
       <div class="agente">
-        <strong>Ana Ribeiro</strong>
-        <span class="disponivel"><i></i> Disponível</span>
+        <strong>{{ store.agente.nome || 'Ares Agent Desktop' }}</strong>
+        <span class="disponivel" :class="{ off: !store.agente.disponivel }"><i></i> {{ store.agente.estado }}</span>
       </div>
-      <span class="marca">Ares Agent Desktop</span>
+      <button
+        v-if="store.modo === 'connect' && store.agente.nome"
+        class="btn-estado"
+        @click="store.agente.disponivel ? store.ficarOffline() : store.ficarDisponivel()"
+      >
+        {{ store.agente.disponivel ? 'Ficar offline' : 'Ficar disponível' }}
+      </button>
+      <span v-else class="marca">Ares Agent Desktop</span>
     </header>
 
     <div class="busca">
@@ -22,6 +37,21 @@ const store = useAtendimentoStore()
       <input v-model="store.busca" placeholder="Pesquisar paciente ou código" />
     </div>
 
+    <div v-if="store.etiquetas.length" class="filtros">
+      <button :class="{ ativo: !store.filtroEtiqueta }" @click="store.filtroEtiqueta = null">Todas</button>
+      <button
+        v-for="e in store.etiquetas"
+        :key="e.id"
+        :class="{ ativo: store.filtroEtiqueta === e.id }"
+        @click="store.filtroEtiqueta = store.filtroEtiqueta === e.id ? null : e.id"
+      >
+        <i :style="{ background: e.cor }"></i>{{ e.nome }}
+      </button>
+    </div>
+    <p v-if="!store.ordenadas.length" class="vazia">
+      Nenhuma conversa no momento.<br />
+      <template v-if="store.modo === 'connect'">Fique disponível para receber chats da fila.</template>
+    </p>
     <ul>
       <li
         v-for="c in store.ordenadas"
@@ -40,7 +70,7 @@ const store = useAtendimentoStore()
               <em v-if="c.pacienteDigitando" class="digitando">digitando…</em>
               <template v-else>
                 <StatusEntrega v-if="store.ultimaMensagem(c)?.autor === 'atendente'" :status="store.ultimaMensagem(c)?.status" />
-                {{ store.ultimaMensagem(c)?.texto }}
+                {{ previa(store.ultimaMensagem(c)) }}
               </template>
             </span>
             <span v-if="c.naoLidas > 0" class="contador">{{ c.naoLidas }}</span>
@@ -49,7 +79,9 @@ const store = useAtendimentoStore()
             <span v-if="c.emergencia" class="selo vermelho">Emergência</span>
             <span v-if="c.estado === 'aguardando'" class="selo azul">Na fila</span>
             <span v-if="c.casoAberto" class="selo roxo">Caso aberto</span>
+            <span v-for="e in store.etiquetasDe(c.contactId)" :key="e.id" class="selo" :style="{ background: e.cor, color: '#fff' }">{{ e.nome }}</span>
             <span class="selo cinza">{{ rotuloIdioma[c.idioma] }}</span>
+            <span v-if="c.estado === 'pos'" class="selo azul">Falta tabular</span>
             <span v-if="c.estado === 'encerrada'" class="selo cinza">Encerrada</span>
           </div>
         </div>
@@ -64,9 +96,17 @@ const store = useAtendimentoStore()
 .agente { display: flex; flex-direction: column; line-height: 1.25; font-size: 15px; }
 .disponivel { font-size: 12.5px; color: var(--wa-texto-sec); display: flex; align-items: center; gap: 5px; }
 .disponivel i { width: 8px; height: 8px; border-radius: 50%; background: #25d366; display: inline-block; }
+.disponivel.off i { background: #8696a0; }
+.btn-estado { margin-left: auto; border: 1px solid var(--wa-borda); background: #fff; border-radius: 16px; padding: 5px 12px; font-size: 12.5px; cursor: pointer; color: var(--wa-texto); }
+.vazia { text-align: center; color: var(--wa-texto-sec); font-size: 14px; padding: 40px 24px; line-height: 1.5; }
 .marca { margin-left: auto; font-size: 12px; color: var(--wa-texto-sec); font-weight: 600; }
 .busca { display: flex; align-items: center; gap: 10px; margin: 8px 12px; padding: 0 14px; height: 38px; border-radius: 10px; background: var(--wa-cabecalho); color: var(--wa-icone); }
 .busca input { border: 0; background: transparent; outline: none; flex: 1; font-size: 14px; color: var(--wa-texto); }
+.filtros { display: flex; gap: 6px; padding: 2px 12px 8px; overflow-x: auto; flex: none; scrollbar-width: none; }
+.filtros::-webkit-scrollbar { display: none; }
+.filtros button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--wa-cabecalho); color: #54656f; border-radius: 16px; padding: 5px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.filtros button.ativo { background: #d9fdd3; color: #008069; font-weight: 600; }
+.filtros i { width: 9px; height: 9px; border-radius: 50%; }
 ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
 li { display: flex; gap: 12px; padding: 10px 14px 10px 14px; cursor: pointer; border-left: 4px solid transparent; }
 li:hover { background: var(--wa-hover); }

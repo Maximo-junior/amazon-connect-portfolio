@@ -11,8 +11,9 @@ export function corAvatar(chave: string): string {
   return CORES[soma % CORES.length] ?? '#00a884'
 }
 
-export function hora(iso: string): string {
-  return new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+export function hora(iso?: string): string {
+  const d = iso ? new Date(iso) : null
+  return d && !isNaN(d.getTime()) ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''
 }
 
 export function primeiroNome(nome: string): string {
@@ -27,4 +28,6 @@ export const rotuloMotivo: Record<string, string> = {
   FINANCEIRO: 'Financeiro',
   EMERGENCIA_MEDICA: 'Emergência médica',
   SAUDE_MENTAL: 'Saúde mental',
+  OUTRO: 'Outro',
+  NAO_INFORMADO: 'Não informado',
 }

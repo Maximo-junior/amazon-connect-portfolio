@@ -72,10 +72,9 @@ export const conversasMock: Conversa[] = [
     idioma: 'pt_BR',
     resumoIA: 'Pediu a segunda via do boleto do último exame.',
     casoAberto: null,
-    estado: 'encerrada',
+    estado: 'pos',
     naoLidas: 0,
     pacienteDigitando: false,
-    tabulacao: 'Segunda via enviada',
     mensagens: [
       { id: 'm1', autor: 'paciente', texto: 'preciso da segunda via do boleto', horario: h(8, 30) },
       { id: 'm2', autor: 'atendente', texto: 'Pronto, Mariana! Enviei a segunda via no seu e-mail cadastrado.', horario: h(8, 34), status: 'lida' },
