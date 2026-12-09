@@ -1,0 +1,19 @@
+:root {
+  --wa-verde: #00a884;
+  --wa-saida: #d9fdd3;
+  --wa-lida: #53bdeb;
+  --wa-fundo-chat: #efeae2;
+  --wa-painel: #ffffff;
+  --wa-cabecalho: #f0f2f5;
+  --wa-hover: #f5f6f6;
+  --wa-selecionado: #f0f2f5;
+  --wa-borda: #e9edef;
+  --wa-texto: #111b21;
+  --wa-texto-sec: #667781;
+  --wa-icone: #8696a0;
+  --ares-emergencia: #d93a4c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--wa-texto); background: #d1d7db; -webkit-font-smoothing: antialiased; }
+button, input { font-family: inherit; }
